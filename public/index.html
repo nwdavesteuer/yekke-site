@@ -6,7 +6,7 @@
 <title>Yekke</title>
 <meta name="description" content="Yekke: three people and one jacket. Two brothers fled Germany; their grandchildren started a band and built a machine out of the two old men to finish their songs.">
 <meta property="og:title" content="Yekke">
-<meta property="og:description" content="Three people, one jacket. Everyone in this band has left somewhere. The jacket hasn't.">
+<meta property="og:description" content="Three people, one jacket.">
 <meta property="og:image" content="https://yekke-site.vercel.app/og.jpg">
 <meta property="og:url" content="https://yekke-site.vercel.app/">
 <link rel="canonical" href="https://yekke-site.vercel.app/">
@@ -99,7 +99,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
       <h1>Yekke</h1>
       <p class="lede">Two brothers fled Germany, one to America and one to Brazil. Their grandchildren found each other, started a band, and built a machine out of the two old men to finish their songs.</p>
       <p class="small">The real part: David writes and plays the songs, and AI tools enhance them. Those tools were built on other artists’ work without asking or paying them. In the band, that machine is Opa.</p>
-      <p class="small">Three people, one jacket. Everyone in this band has left somewhere. The jacket hasn't.</p>
+      <p class="small">Three people, one jacket.</p>
     </div>
   </div>
 </header>
@@ -151,7 +151,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
       <article class="rec r2">
         <h3>Great Adventure</h3>
         <p class="tag">Now. Acoustic, with something at the edges.</p>
-        <p>Songs written on acoustic guitar, produced by David’s son Jonah. Wood and air. Opa keeps letting ghosts in, and the record never sorts out which one is which.</p>
+        <p>Songs written on acoustic guitar, produced by David’s son Jonah. Opa keeps letting ghosts in, and the record never sorts out which one is which.</p>
         <ul><li>Great Adventure</li><li>Better Place</li><li>Who Calls</li><li>Affairs</li><li>Maslow</li></ul>
       </article>
     </div>
@@ -181,7 +181,7 @@ const M=[
   b:'Born in Karlsruhe, the city Ulrich fled, now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else’s. One letter away from Andrea. Nobody explains it.'},
  {n:'Opa',r:'Everything, eventually',img:'opa.jpg?v=2',c:'#b8d431',
   t:'Brown wool jacket, buttoned to the top. Nobody inside.',
-  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, now sharing one jacket. He lives in the recordings and changes them, and believes he is improving them. He exists to transform things and cannot stand change.'}
+  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, now sharing one jacket. He lives in the recordings and rewrites them, sure he’s improving them. He can’t stand change.'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p></div></article>`).join('');
