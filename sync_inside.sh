@@ -7,6 +7,7 @@ mkdir -p "$D"
 python3 -I - "$S/index.html" "$D/index.html" <<'PY'
 import re,sys
 s=open(sys.argv[1]).read()
+s=re.sub(r'<meta name="claude:search"[^>]*>\n?','',s)
 s=s.replace('src="its_fear_band.mp4"','src="/its_fear_fullsong.mp4"').replace('poster="band_poster.jpg"','poster="/its_fear_poster.jpg"')
 s=re.sub(r'(src|href)="([a-z_0-9]+\.jpg)"',r'\1="/inside/\2"',s)
 s=re.sub(r"img:'([a-z_0-9]+\.jpg)'",r"img:'/inside/\1'",s)
