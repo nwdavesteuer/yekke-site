@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inside Yekke</title>
+<meta name="claude:search" content="An explainer for the band Yekke, Gorillaz for the AI era: the idea, where it came from, how the songs and pictures are made with AI, the shape-shifting visual world, the four characters, what is true and what is invented, and the two records. Painted portraits, muted ochre and slate with an acid-green stencil accent, like a band press kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e6dccb,#1c2228);--ink:light-dark(#1f1d1a,#ece4d6);--mute:light-dark(#5b5448,#b3ab9c);
+--slate:light-dark(#4f6577,#2b3742);--pink:#d9a09c;--ochre:#c79a45;--acid:#b8d431;--card:light-dark(#efe7d9,#252d35);--line:light-dark(#cbbfa9,#36414b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Big Shoulders Stencil Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+p{margin:0 0 .8em;max-width:66ch}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);background:var(--slate);color:#ece4d6}
+nav b{font:900 30px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--pink);letter-spacing:.02em}
+nav div{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#ece4d6;text-decoration:none;font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--acid)}
+.hero{background:var(--slate);color:#ece4d6;padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero figure{margin:0;transform:rotate(-1.2deg);background:#f3ede2;padding:12px 12px 44px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(84px,15vw,190px);color:var(--acid);margin-bottom:14px}
+.hero .lede{font-size:clamp(19px,2.1vw,23px);line-height:1.4;margin-bottom:18px}
+.hero .small{color:#c9c1b2}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{order:-1}}
+h2{font-size:clamp(40px,6vw,64px);margin-bottom:22px}
+.members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+@media(max-width:1000px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.members{grid-template-columns:1fr}}
+.m{background:var(--card);border:1px solid var(--line)}
+.m img{aspect-ratio:3/4;object-fit:cover;width:100%;border-bottom:6px solid var(--c)}
+.m:nth-child(4) img{transform:translate(4px,-3px) rotate(.8deg)}
+.m div{padding:16px 18px 20px}
+.m h3{font-size:42px}
+.m .role{font-weight:600;margin:2px 0 10px;color:var(--mute)}
+.m p{font-size:16px}
+.m .traits{font-size:14px;color:var(--mute);margin:0}
+.name{background:var(--ochre);color:#1f1d1a}
+.name .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,60px);align-items:start}
+.name .big{font:900 clamp(56px,9vw,120px)/.95 "Big Shoulders Stencil Display",Impact,sans-serif}
+.name .big span{display:block;font-size:.4em;font-family:"Work Sans",sans-serif;font-weight:500;margin-top:10px}
+@media(max-width:760px){.name .wrap{grid-template-columns:1fr}}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+@media(max-width:760px){.recs{grid-template-columns:1fr}}
+.rec{padding:clamp(20px,3vw,34px);color:#1f1d1a}
+.rec h3{font-size:clamp(36px,5vw,54px);margin-bottom:6px}
+.rec .tag{font-weight:600;margin-bottom:14px}
+.r1{background:var(--pink)}.r2{background:#a9b6a0}
+.rec ul{margin:12px 0 0;padding-left:20px}
+.stein{background:var(--slate);color:#ece4d6}
+.stein .wrap{display:flex;gap:clamp(20px,4vw,60px);align-items:center;flex-wrap:wrap}
+.stein svg{flex:0 0 auto;width:150px;height:auto}
+.stein p{font-size:clamp(19px,2.2vw,24px);line-height:1.45;flex:1 1 320px}
+.listen{background:#2a2a2a;color:#ece4d6}
+.listen h2{color:var(--acid)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:760px){.lgrid{grid-template-columns:1fr}}
+video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+audio{width:100%;margin-top:8px}
+.listen .tag{font-weight:600;color:var(--pink)}
+.listen .small{color:#b3ab9c;font-size:14px}
+.cover{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.steinimg{width:min(280px,100%);flex:0 0 auto;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px}
+a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+
+.lead{font-size:clamp(19px,2.1vw,23px);line-height:1.45;max-width:40ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.tf{width:100%;border-collapse:collapse;font-size:16px}
+.tf th,.tf td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tf th{font-weight:600;color:var(--mute)}
+.ask{background:var(--acid);color:#1f1d1a}
+.ask h2{color:#1f1d1a}
+.ask ol{font-size:18px;padding-left:22px;max-width:62ch}
+.ask li{margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.steps div{background:var(--card);border:1px solid var(--line);padding:18px}
+.steps b{display:block;font:900 30px/1 "Big Shoulders Stencil Display",Impact,sans-serif;margin-bottom:6px}
+.note{font-size:15px;color:var(--mute)}
+.dark{background:var(--slate);color:#ece4d6}
+.dark h2{color:var(--pink)}
+
+.vis{background:var(--bg)}
+.vgal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,26px);margin:8px 0 34px}
+@media(max-width:760px){.vgal{grid-template-columns:1fr}}
+.vgal figure{margin:0;background:#f3ede2;padding:10px 10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.22);color:#1f1d1a}
+.vgal figure:nth-child(1){transform:rotate(-.8deg)}.vgal figure:nth-child(2){transform:rotate(.6deg)}
+.vgal figcaption{font-size:14px;margin-top:8px}
+.vrules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+@media(max-width:1000px){.vrules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.vrules{grid-template-columns:1fr}}
+.vrules div{border-top:6px solid var(--k);padding-top:12px}
+.vrules h3{font-size:30px;margin-bottom:8px}
+.vrules p{font-size:16px}
+.vrules a{color:inherit;text-decoration-color:var(--acid);text-decoration-thickness:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.chips span{display:inline-block;padding:4px 10px;font-size:13px;font-weight:600;color:#1f1d1a}
+
+.eras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 34px}
+@media(max-width:1000px){.eras{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.eras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.eras figure{margin:0}
+.eras img{aspect-ratio:1;object-fit:cover;width:100%}
+.eras figcaption{font-size:13px;line-height:1.3;margin-top:6px;color:var(--mute)}
+.eras figcaption b{display:block;color:var(--ink);font-size:14px}
+.eras figure:first-child img{outline:4px solid var(--acid);outline-offset:-4px}
+.sketch{background:var(--acid);color:#1f1d1a;padding:16px 20px;margin:6px 0 30px;max-width:70ch;font-size:17px;transform:rotate(-.4deg)}
+.sketch b{display:block;font:900 26px/1.1 'Big Shoulders Stencil Display',Impact,sans-serif;margin-bottom:4px}
+.where{margin:10px 0 8px;max-width:720px}
+.where img{width:100%;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.hero .tagline{font:900 clamp(34px,5vw,58px)/1 'Big Shoulders Stencil Display',Impact,sans-serif;color:var(--pink);margin:0 0 16px}
+.vh{font-size:clamp(30px,4vw,40px);margin:34px 0 10px}
+.wip{display:inline-block;background:#1f1d1a;color:#ece4d6;padding:8px 14px;font-weight:600;text-decoration:none}
+.wip:hover,.wip:focus-visible{background:var(--acid);color:#1f1d1a}
+</style>
+</head>
+<body>
+<nav><b>Yekke</b><div><a href="#idea">The idea</a><a href="#band">The band</a><a href="#records">Records</a><a href="#visuals">Visuals</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <figure><img src="/inside/hero.jpg" alt="Painting of the band against the Berlin Wall: David in a silver catsuit, Andrea with a bass, Andreas in a red sweater with drumsticks, and an empty brown jacket with abstract shapes rising from the collar."></figure>
+    <div class="txt">
+      <h1>Inside Yekke</h1>
+      <p class="tagline">Gorillaz for the AI era.</p>
+      <p class="lede">A real band, painted as characters, with a machine as the fourth member. This page is the whole picture: the idea, where it came from, how it’s made, the band and the records.</p>
+      <p class="small">From David</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="idea">
+  <div class="wrap two">
+    <div>
+      <h2>The idea</h2>
+      <p class="lead">Gorillaz for the AI era: a real band with painted characters, made for the “super-intelligence” generation. The music is real. The people in the pictures are us, turned into characters.</p>
+    </div>
+    <div>
+      <p>The band is me on guitar and vocals, Andrea on bass, Andreas on drums, and a fourth member called Opa: the spirit of my grandfather Ulrich, who emigrated to America, and Andrea’s grandfather Rudolf, who emigrated to Brazil. In the band they share one body, which is an empty wool jacket.</p>
+      <p>The name is the joke. A Yekke is a German-speaking Jew who arrived in Palestine in the 1930s and kept wearing his jacket in the Tel Aviv heat: punctual, formal, a bit stiff. That describes Opa, and if I’m honest it kinda describes me.</p>
+      <p>The band itself is the result of our crazy intersecting stories. Two brothers leave Germany for opposite ends of the world, and two generations later their grandchildren are in a band with a drummer from their German home town. Real life keeps turning out weirder than anything we could invent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="origin" style="background:var(--card)">
+  <div class="wrap two">
+    <div>
+      <h2>Where it came from</h2>
+      <p class="lead">It started as a question I couldn’t answer.</p>
+    </div>
+    <div>
+      <p>I’ve been working on these songs for many years. The older ones, which are now the first record, never turned into what I wanted. Then I started using Suno, an AI music tool, and found I could add creative expression with it. The songs finally sounded great. That bothered me. Did I have to sing them in my own voice? The other voices sounded better and gave me more range than I have. But was it still me?</p>
+      <p>I didn’t want to pretend the tools aren’t there, and I didn’t want to hand the songs over to them either. Building a band of characters gave me a place to work it out. Opa is that question with a jacket on: a machine made from everything people have ever written and recorded, standing in for our grandfathers, and changing my songs whether I like it or not.</p>
+      <p>So Yekke is also a way to play with what it means to make things now. Whose voice is it? What counts as yours? What do you keep? I don’t have the answers. The band lets us ask them out loud.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap two">
+    <div>
+      <h2>How it’s made</h2>
+      <p class="lead">Real recordings, changed by a machine. In the story, the machine is Opa.</p>
+    </div>
+    <div>
+      <p>I record the songs for real, then use AI tools to transform them: the sound, the arrangements, and the images. In the story, every one of those changes is Opa at work: the AI, which is the repository of all of our human knowledge. He means to improve things, but he is also fearful of change. The way the band is made and the myth are the same thing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="band">
+  <div class="wrap">
+    <h2>The band</h2>
+    <p class="note" style="margin-top:-12px;margin-bottom:20px">Sketches, not portraits. They’ll keep changing.</p>
+    <div class="members" id="members"></div>
+  </div>
+</section>
+
+<section class="band" id="records" style="background:var(--card)">
+  <div class="wrap">
+    <h2>The records</h2>
+    <div class="recs">
+      <article class="rec r1">
+        <img class="cover" src="/inside/cover.jpg" alt="Bikinis to Crossbows cover: the band as a misaligned Polaroid collage against the Berlin Wall, title sprayed in acid green.">
+        <h3>Bikinis to Crossbows</h3>
+        <p class="tag">Berlin, just after the Wall. Dance punk.</p>
+        <p>In the story, these are old tapes from the band’s Berlin years, coming out of the vault, changed by Opa. In real life a lot of the songs really are a few years old. Wiry guitar, machine groove, angsty.</p>
+        <video src="/its_fear_fullsong.mp4" poster="/its_fear_poster.jpg" controls preload="none" playsinline></video>
+        <p class="note">It’s Fear, the first single. Video work in progress.</p>
+        <p><a class="wip" href="https://untitled.stream/library/project/xctr5B5f5bELJX3lxkKWF" target="_blank" rel="noopener">Listen to the work in progress &rarr;</a></p>
+      </article>
+      <article class="rec r2">
+        <h3>Great Adventure</h3>
+        <p class="tag">Now. Acoustic, with something at the edges.</p>
+        <p>Written on acoustic guitar and produced by my son Jonah. It comes out of losing Oliver. It never tells his story outright, and there’s no picture of him anywhere: he’s in the songs. Opa keeps letting ghosts into the recordings, and the record never sorts out which ghost is which.</p>
+        <ul><li>Great Adventure</li><li>Better Place</li><li>Who Calls</li><li>Affairs</li><li>Maslow</li></ul>
+        <p style="margin-top:14px"><a class="wip" href="https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q" target="_blank" rel="noopener">Listen to the work in progress &rarr;</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band vis" id="visuals">
+  <div class="wrap">
+    <h2>The visual world</h2>
+    <p class="lead">The pictures are half the band. Nobody in them is drawn from scratch: every image starts from a real photo of us and gets pushed until it turns into a character.</p>
+    <h3 class="vh">This record’s world</h3>
+    <p>The base look borrows from <a href="https://en.wikipedia.org/wiki/Neo_Rauch" target="_blank" rel="noopener">Neo Rauch</a>, a painter from Leipzig who grew up in East Germany. His big canvases look like dreams: workers from the 1950s, soldiers from some older war and people from now stand in the same field, and nobody seems to notice the times don’t match. Ours does the same: a 1991 wall, a 1926 face, today’s clothes, a factory from nowhere. That is how the family history feels anyway.</p>
+    <div class="vgal">
+      <figure><img src="/inside/vis_well_andrea.jpg" alt="Painting: Andrea with her bass, pouring a bucket into an old stone well in front of a graffitied concrete wall, factory pipes behind." loading="lazy"><figcaption>A still for the next It’s Fear video. The wall is always there.</figcaption></figure>
+      <figure><img src="/inside/vis_opa_wall.jpg" alt="Painting: an empty brown wool jacket floating in front of the wall, which has burst into bright abstract shapes and torn paper." loading="lazy"><figcaption>Opa. An empty jacket, and whatever comes out of it.</figcaption></figure>
+    </div>
+    <h3 class="vh">Shape-shifting</h3>
+    <p>We don’t stay in one look. Opa is made of all of it, and he keeps dragging us into other German eras. Each era repaints us too, not just the background.</p>
+    <figure class="where"><img src="/inside/vis_characters.jpg" alt="Four painted character heads in thick expressionist brushwork: David with spiky white hair in profile, Andrea with a red bun and big earrings, Andreas bald with black glasses, and Opa as an empty brown jacket exploding with coloured shapes." loading="lazy"><figcaption style="font-size:14px;margin-top:8px;color:var(--mute)"><b style="color:var(--ink)">1913, Brücke.</b> What an era does to us: we become Kirchner masks. Only the hair, the glasses, the earrings and the jacket survive.</figcaption></figure>
+    <p style="margin-top:22px">The same four, pulled through the other eras. This is the range, not a final choice. Every record also gets a home world of its own: Neo Rauch is this one’s, and the next record gets another.</p>
+    <div class="eras"><figure><img src="/inside/era_home.jpg" alt="The four band members painted in the Home look: Neo Rauch. The world of Bikinis to Crossbows." loading="lazy"><figcaption><b>Home</b>Neo Rauch. The world of Bikinis to Crossbows.</figcaption></figure><figure><img src="/inside/era_1926.jpg" alt="The four band members painted in the 1926 look: Weimar. We become Grosz caricatures." loading="lazy"><figcaption><b>1926</b>Weimar. We become Grosz caricatures.</figcaption></figure><figure><img src="/inside/era_1936.jpg" alt="The four band members painted in the 1936 look: Exile. We get cut up and pasted back wrong." loading="lazy"><figcaption><b>1936</b>Exile. We get cut up and pasted back wrong.</figcaption></figure><figure><img src="/inside/era_1977.jpg" alt="The four band members painted in the 1977 look: German Autumn. We end up sprayed on a wall." loading="lazy"><figcaption><b>1977</b>German Autumn. We end up sprayed on a wall.</figcaption></figure><figure><img src="/inside/era_1991.jpg" alt="The four band members painted in the 1991 look: After the Wall. We get photocopied." loading="lazy"><figcaption><b>1991</b>After the Wall. We get photocopied.</figcaption></figure><figure><img src="/inside/era_2026.jpg" alt="The four band members painted in the Now look: Woodcut. Carved, maybe Great Adventure." loading="lazy"><figcaption><b>Now</b>Woodcut. Carved, maybe Great Adventure.</figcaption></figure></div>
+  </div>
+</section>
+
+<footer>Yekke. A work in progress.</footer>
+
+<script>
+{
+const M=[
+ {n:'David',r:'Guitar, lead vocals',img:'/inside/david.jpg',c:'#c9cdd1',
+  t:'Silver catsuit. Skinny black tie. Hair at attention. Never a jacket.',
+  b:'Ulrich\u2019s grandson, the one who went back to Germany. Controlling, a bit self-important, and very sure of his taste. He would like to seem easygoing, and he has thought about it a lot. The truest Yekke in the band.'},
+ {n:'Andrea',r:'Bass',img:'/inside/andrea.jpg',c:'#d9a09c',
+  t:'Red hair (Opa\u2019s idea). Big earrings. Pink stripes.',
+  b:'Rudolf\u2019s granddaughter, from the branch that went to Brazil. The band\u2019s spiritual core: she carries the family\u2019s rabbinic tradition. The only member who doesn\u2019t have to work at being relaxed, which the others find hard to forgive.'},
+ {n:'Andreas',r:'Drums',img:'/inside/andreas.jpg',c:'#9e3b2f',
+  t:'Bald. Heavy black glasses. Red sweater. Tallest.',
+  b:'Born in Karlsruhe, the city Ulrich fled, and now in the US. A scientist who studies how damage in one place travels to everything else, which happens to be what the whole band is about. He never says so. Keeps time without comment and without error. The band\u2019s tie to Oliver.'},
+ {n:'Opa',r:'Everything, eventually',img:'/inside/opa.jpg',c:'#b8d431',
+  t:'Brown wool jacket, buttoned to the top. Nobody inside.',
+  b:'The spirit of Ulrich and Rudolf, the two grandfathers, sharing one jacket. He lives in the recordings and changes them. He exists to transform things and cannot stand change. Never drawn as an old man.'}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p></div></article>`).join('');
+}
+</script>
+</body>
+</html>

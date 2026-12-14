@@ -3,6 +3,23 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "headers": [
-    { "source": "/(.*)\\.(jpg|png|mp3|mp4)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+    {
+      "source": "/(.*)\\.(jpg|png|mp3|mp4)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/inside(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
