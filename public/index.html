@@ -23,7 +23,7 @@
 html,body{margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:"Big Shoulders Stencil Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0}
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -36,6 +36,7 @@ nav a:hover,nav a:focus-visible{color:var(--acid)}
 .hero{background:var(--slate);color:#ece4d6;padding-top:8px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 .hero figure{margin:0;transform:rotate(-1.2deg);background:#f3ede2;padding:12px 12px 44px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero figure img{width:100%;max-height:min(72vh,760px);object-fit:cover;object-position:50% 40%}
 .hero h1{font-size:clamp(84px,15vw,190px);color:var(--acid);margin-bottom:14px}
 .hero .lede{font-size:clamp(19px,2.1vw,23px);line-height:1.4;margin-bottom:18px}
 .hero .small{color:#c9c1b2}
