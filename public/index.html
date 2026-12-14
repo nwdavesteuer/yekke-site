@@ -194,7 +194,7 @@ const M=[
   b:'Born in Karlsruhe, the city everyone else’s family left. A scientist who studies how damage in one place travels to everything else. He has never once said this explains the band. Keeps time without comment and without error. One letter away from Andrea. Nobody explains it.'},
  {n:'Opa',r:'Everything, eventually',img:'opa.jpg?v=2',c:'#b8d431',
   t:'Brown wool jacket, buttoned to the top. Nobody inside.',
-  b:'The spirit of both grandfathers, the brothers who never sat at one table again, now sharing one jacket. He lives in the recordings and changes them, and believes he is improving them. He exists to transform things and cannot stand change.'}
+  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, now sharing one jacket. He lives in the recordings and changes them, and believes he is improving them. He exists to transform things and cannot stand change.'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p></div></article>`).join('');
