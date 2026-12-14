@@ -25,7 +25,7 @@ p=sys.argv[1];s=open(p).read()
 if 'longwall_s1.mp4' not in s:
     a='<h3 class="vh">Shape-shifting</h3>'
     assert a in s, 'anchor missing'
-    clip='''<figure class="wipvid"><video src="/longwall_s1.mp4?v=1" poster="/longwall_s1.jpg?v=1" controls preload="none" playsinline></video><figcaption>It’s Fear, the first 50 seconds of the video in progress.</figcaption></figure>
+    clip='''<figure class="wipvid"><video src="/longwall_s1.mp4?v=2" poster="/longwall_s1.jpg?v=2" controls preload="none" playsinline></video><figcaption>It’s Fear, the first 50 seconds of the video in progress.</figcaption></figure>
     '''
     s=s.replace(a,clip+a,1)
     s=s.replace('</style>','.wipvid{margin:26px 0 30px}.wipvid figcaption{font-size:14px;margin-top:8px;color:var(--mute)}\n</style>',1)
