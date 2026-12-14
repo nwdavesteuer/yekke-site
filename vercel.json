@@ -3,6 +3,6 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "headers": [
-    { "source": "/(.*)\\.(jpg|png|mp3|mp4)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
+    { "source": "/(.*)\\.(jpg|png|mp3|mp4)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
   ]
 }
