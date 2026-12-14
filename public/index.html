@@ -7,7 +7,9 @@
 <meta name="description" content="Yekke: three people and one jacket. Two brothers fled Germany; their grandchildren started a band and built a machine out of the two old men to finish their songs.">
 <meta property="og:title" content="Yekke">
 <meta property="og:description" content="Three people, one jacket. Everyone in this band has left somewhere. The jacket hasn't.">
-<meta property="og:image" content="/og.jpg">
+<meta property="og:image" content="https://yekke-site.vercel.app/og.jpg">
+<meta property="og:url" content="https://yekke-site.vercel.app/">
+<link rel="canonical" href="https://yekke-site.vercel.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -79,6 +81,14 @@ audio{width:100%;margin-top:8px}
 .cover{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .steinimg{width:min(280px,100%);flex:0 0 auto;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .out{color:var(--acid);font-weight:600}.out.dark{color:#1f1d1a;text-decoration:underline;text-underline-offset:3px}
+.bandhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.loop{width:clamp(96px,12vw,150px);aspect-ratio:9/16;object-fit:cover;background:#f3ede2;padding:6px 6px 22px;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:rotate(2deg);margin-bottom:22px}
+details.lyrics{margin-top:18px;border-top:1px solid #444;padding-top:12px}
+details.lyrics summary{cursor:pointer;font-weight:600;color:var(--pink)}
+details.lyrics summary:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+.lyr{columns:2 260px;column-gap:40px;margin-top:14px;font-size:15px;line-height:1.5;color:#d8d0c2}
+.lyr p{break-inside:avoid;margin:0 0 1.1em}
+.lyr i{color:#9a9285}
 footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px}
 a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 </style>
@@ -99,7 +109,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 
 <section class="band" id="band">
   <div class="wrap">
-    <h2>The band</h2>
+    <div class="bandhead"><h2>The band</h2><video class="loop" src="canvas_loop.mp4" autoplay muted loop playsinline aria-hidden="true"></video></div>
     <div class="members" id="members"></div>
   </div>
 </section>
@@ -126,6 +136,15 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
         <p class="small">Full video, 3:17. <a class="out" href="https://untitled.stream/library/track/ItJLFX4I04oSyXoKihC8i" target="_blank" rel="noopener">Listen on untitled</a></p>
       </div>
     </div>
+    <details class="lyrics"><summary>Lyrics</summary><div class="lyr">
+<p>I can take you to the well<br>But I can't pour the water down<br>Pour the water down<br>I can take you to the well<br>But I can't pour the water down<br>Pour the water down, no, no<br>I can take you to the well<br>But I can't pour the water down<br>Pour the water down<br>I can take you to the well<br>But I can't pour the water down<br>Pour the water down</p>
+<p>It's as hot as giving blood<br><i>(That's exactly what it is)</i><br>It's as hot as giving blood<br><i>(That's exactly what it is)</i><br>It's as hot as giving blood<br><i>(That's exactly what it is)</i><br>It's as hot as giving blood<br>I'd give it for you if I could</p>
+<p>And that reptile on your back is whispering, whispering</p>
+<p>It's fear<br><i>(It's fear)</i><br>It's fear<br><i>(It's fear)</i></p>
+<p>And I'm taking another step<br>Says it weren't heard a bit<br>And I'm taking another step<br>And I'm jumping off a cliff<br>And I'm sitting in the chair<br>She's shopping in her wise<br>She's putting on the mask<br>And my arms burst into fire<br>And I'm out of here<br>No hard feelings<br>I'd rather die than wash my blood<br>On the floor<br>Temperature rises<br>As my heart on the ceiling<br>You can peel me off<br>But I'm not going back</p>
+<p>It's fear <i>(It's fear)</i><br>It's fear <i>(It's fear)</i><br>It's fear <i>(It's fear)</i><br>It's fear <i>(It's fear)</i></p>
+<p><i>(It's fear)<br>(It's fear)</i></p>
+    </div></details>
   </div>
 </section>
 
@@ -180,5 +199,6 @@ const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p></div></article>`).join('');
 }
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
