@@ -11,7 +11,7 @@ img "$SRC/joiner/b2_title_stencil.jpg"   "$OUT/cover.jpg" 1200
 img "$SRC/joiner/b2_title_stencil.jpg"   "$OUT/og.jpg" 1200
 for m in david andrea andreas opa; do img "$SRC/profiles/${m}_profile_v2.jpg" "$OUT/$m.jpg" 720; done
 img "$SRC/profiles/stein_profile.jpg" "$OUT/stein.jpg" 600
-ffmpeg -v error -y -i "$SRC/video/its_fear_band_16x9_v2.mp4" -vf scale=-2:960 -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$OUT/its_fear_band.mp4"
+ffmpeg -v error -y -i "$SRC/video/its_fear_fullsong_16x9.mp4" -vf scale=-2:720 -c:v libx264 -preset medium -crf 26 -maxrate 1200k -bufsize 2400k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$OUT/its_fear_band.mp4"
 ffmpeg -v error -y -ss 3 -i "$OUT/its_fear_band.mp4" -frames:v 1 -vf scale=1280:-2 -q:v 4 "$OUT/band_poster.jpg"
 ffmpeg -v error -y -i "$SRC/video/its_fear_song.m4a" -map 0:a -c:a libmp3lame -b:a 192k "$OUT/its_fear.mp3"
 python3 -I -c "import sys;from PIL import Image
