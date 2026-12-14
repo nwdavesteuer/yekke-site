@@ -13,7 +13,6 @@ for m in david andrea andreas opa; do img "$SRC/profiles/${m}_profile_v2.jpg" "$
 img "$SRC/profiles/stein_profile.jpg" "$OUT/stein.jpg" 600
 ffmpeg -v error -y -i "$SRC/video/its_fear_fullsong_16x9.mp4" -vf scale=-2:720 -c:v libx264 -preset medium -crf 26 -maxrate 1200k -bufsize 2400k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$OUT/its_fear_fullsong.mp4"
 ffmpeg -v error -y -ss 3 -i "$OUT/its_fear_fullsong.mp4" -frames:v 1 -vf scale=1280:-2 -q:v 4 "$OUT/its_fear_poster.jpg"
-ffmpeg -v error -y -i "$SRC/video/its_fear_song.m4a" -map 0:a -c:a libmp3lame -b:a 192k "$OUT/its_fear.mp3"
 python3 -I -c "import sys;from PIL import Image
 im=Image.open(sys.argv[1]).convert('RGB');im=im.crop((0,0,min(im.size),min(im.size))).resize((180,180));im.save(sys.argv[2])" "$SRC/profiles/opa_profile_v2.jpg" "$OUT/apple-touch-icon.png"
 ls -la "$OUT"
