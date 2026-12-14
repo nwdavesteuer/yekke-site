@@ -6,11 +6,12 @@ OUT=${OUT:-$(dirname "$0")/public}
 mkdir -p "$OUT"
 img(){ python3 -I -c "import sys;from PIL import Image
 im=Image.open(sys.argv[1]).convert('RGB');w=int(sys.argv[3]);im.thumbnail((w,w*2));im.save(sys.argv[2],quality=84,optimize=True,progressive=True)" "$1" "$2" "$3"; }
-img "$SRC/glasses/b2_lineup_andrea40_rimless.jpg" "$OUT/hero.jpg" 1400
+img "$SRC/glasses/b2_lineup_rimless_blue.jpg" "$OUT/hero.jpg" 1400
 img "$SRC/joiner/b2_title_stencil.jpg"   "$OUT/cover.jpg" 1200
 img "$SRC/joiner/b2_title_stencil.jpg"   "$OUT/og.jpg" 1200
-for m in david andrea opa; do img "$SRC/profiles/${m}_profile_v2.jpg" "$OUT/$m.jpg" 720; done
+for m in andrea opa; do img "$SRC/profiles/${m}_profile_v2.jpg" "$OUT/$m.jpg" 720; done
 img "$SRC/profiles/andreas_profile_v3.jpg" "$OUT/andreas.jpg" 720
+img "$SRC/profiles/david_profile_v3.jpg" "$OUT/david.jpg" 720
 img "$SRC/profiles/stein_profile.jpg" "$OUT/stein.jpg" 600
 ffmpeg -v error -y -i "$SRC/video/its_fear_fullsong_16x9.mp4" -vf scale=-2:720 -c:v libx264 -preset medium -crf 26 -maxrate 1200k -bufsize 2400k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$OUT/its_fear_fullsong.mp4"
 ffmpeg -v error -y -ss 3 -i "$OUT/its_fear_fullsong.mp4" -frames:v 1 -vf scale=1280:-2 -q:v 4 "$OUT/its_fear_poster.jpg"
