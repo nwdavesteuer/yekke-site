@@ -8,7 +8,7 @@ python3 -I - "$S/index.html" "$D/index.html" <<'PY'
 import re,sys
 s=open(sys.argv[1]).read()
 s=re.sub(r'<meta name="claude:search"[^>]*>\n?','',s)
-s=s.replace('src="its_fear_band.mp4"','src="/its_fear_fullsong.mp4?v=lw4"').replace('poster="band_poster.jpg"','poster="/its_fear_poster.jpg?v=lw1"')
+s=s.replace('src="its_fear_band.mp4"','src="/its_fear_fullsong.mp4?v=lw4"').replace('poster="band_poster.jpg"','poster="/its_fear_poster.jpg?v=lw1"').replace('src="maslow.mp4"','src="/maslow.mp4?v=m1"').replace('poster="maslow_poster.jpg"','poster="/maslow_poster.jpg?v=m1"')
 s=re.sub(r'(src|href)="([a-z_0-9]+\.jpg)"',r'\1="/inside/\2"',s)
 s=re.sub(r"img:'([a-z_0-9]+\.jpg)'",r"img:'/inside/\1'",s)
 s=re.sub(r"(['\"])(era_[a-z0-9]+\.jpg|vis_[a-z_]+\.jpg)\1",r"\1/inside/\2\1",s)
