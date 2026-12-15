@@ -6,7 +6,7 @@ OUT=${OUT:-$(dirname "$0")/public}
 mkdir -p "$OUT"
 img(){ python3 -I -c "import sys;from PIL import Image
 im=Image.open(sys.argv[1]).convert('RGB');w=int(sys.argv[3]);im.thumbnail((w,w*2));im.save(sys.argv[2],quality=84,optimize=True,progressive=True)" "$1" "$2" "$3"; }
-img "$SRC/glasses/b2_lineup_rimless_blue.jpg" "$OUT/hero.jpg" 1400
+img "$SRC/lineup/b2_lineup_v5.jpg" "$OUT/hero.jpg" 1400
 img "$SRC/joiner/b2_title_stencil.jpg"   "$OUT/cover.jpg" 1200
 img "$SRC/joiner/b2_title_stencil.jpg"   "$OUT/og.jpg" 1200
 for m in andrea opa; do img "$SRC/profiles/${m}_profile_v2.jpg" "$OUT/$m.jpg" 720; done

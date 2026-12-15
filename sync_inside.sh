@@ -20,6 +20,9 @@ grep -q 'noindex' "$D/index.html" || { echo "noindex missing" >&2; exit 1; }
 ls "$D"
 # Member portraits come from the main page build, so both pages match
 for m in david andrea andreas opa; do [ -f "$D/$m.jpg" ] && cp "$(dirname "$0")/public/$m.jpg" "$D/$m.jpg"; done
+# The lineup: hero from the main build, era_home at 720 from the lineup master
+[ -f "$D/hero.jpg" ] && cp "$(dirname "$0")/public/hero.jpg" "$D/hero.jpg"
+[ -f "$D/era_home.jpg" ] && python3 -I -c "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGB');im.thumbnail((720,720));im.save(sys.argv[2],quality=84,optimize=True,progressive=True)" /mnt/project-files/yekke/lineup/b2_lineup_v5.jpg "$D/era_home.jpg"
 # Cache-bust every /inside image by content hash
 python3 -I - "$D" <<'PY'
 import sys,re,hashlib,os
