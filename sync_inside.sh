@@ -18,3 +18,15 @@ rm -f "$D"/*.jpg
 for f in $(grep -oE "/inside/[a-z_0-9]+\.jpg" "$D/index.html" | sort -u | sed 's#/inside/##'); do cp "$S/$f" "$D/"; done
 grep -q 'noindex' "$D/index.html" || { echo "noindex missing" >&2; exit 1; }
 ls "$D"
+# Member portraits come from the main page build, so both pages match
+for m in david andrea andreas opa; do [ -f "$D/$m.jpg" ] && cp "$(dirname "$0")/public/$m.jpg" "$D/$m.jpg"; done
+# Cache-bust every /inside image by content hash
+python3 -I - "$D" <<'PY'
+import sys,re,hashlib,os
+d=sys.argv[1];p=os.path.join(d,'index.html');s=open(p).read()
+def f(m):
+    n=m.group(1);h=hashlib.md5(open(os.path.join(d,n),'rb').read()).hexdigest()[:8]
+    return '/inside/'+n+'?v='+h
+s=re.sub(r'/inside/([a-z_0-9]+\.jpg)(\?v=[0-9a-f]+)?',f,s)
+open(p,'w').write(s)
+PY
