@@ -23,6 +23,10 @@ for m in david andrea andreas opa; do [ -f "$D/$m.jpg" ] && cp "$(dirname "$0")/
 # The lineup: hero from the main build, era_home at 720 from the lineup master
 [ -f "$D/hero.jpg" ] && cp "$(dirname "$0")/public/hero.jpg" "$D/hero.jpg"
 [ -f "$D/era_home.jpg" ] && python3 -I -c "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGB');im.thumbnail((720,720));im.save(sys.argv[2],quality=84,optimize=True,progressive=True)" /mnt/project-files/yekke/lineup/b2_lineup_v5.jpg "$D/era_home.jpg"
+# Era panels from the fitted masters (David's new look)
+for f in "$D"/era_[0-9]*.jpg; do [ -f "$f" ] || continue; y=$(basename "$f" .jpg | sed 's/era_//'); m=/mnt/project-files/yekke/eras/fit/era_${y}_fit.png; [ -f "$m" ] && python3 -I -c "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGB');im.thumbnail((720,720));im.save(sys.argv[2],quality=84,optimize=True,progressive=True)" "$m" "$f"; done
+# Inside cover = main build cover
+[ -f "$D/cover.jpg" ] && cp "$(dirname "$0")/public/cover.jpg" "$D/cover.jpg"
 # Cache-bust every /inside image by content hash
 python3 -I - "$D" <<'PY'
 import sys,re,hashlib,os

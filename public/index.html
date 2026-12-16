@@ -7,7 +7,7 @@
 <meta name="description" content="Yekke: three people and one jacket. Two brothers fled Germany; their grandchildren started a band and built a machine out of the two old men to finish their songs.">
 <meta property="og:title" content="Yekke">
 <meta property="og:description" content="Three people, one jacket.">
-<meta property="og:image" content="https://yekke-site.vercel.app/og.jpg">
+<meta property="og:image" content="https://yekke-site.vercel.app/og.jpg?v=2">
 <meta property="og:url" content="https://yekke-site.vercel.app/">
 <link rel="canonical" href="https://yekke-site.vercel.app/">
 <meta property="og:type" content="website">
@@ -95,8 +95,8 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
     <figure><img src="hero.jpg?v=5" width="1400" height="1400" alt="Painting of the band standing flat against the Berlin Wall: a grey-haired man in a silver catsuit and skinny tie, a red-haired woman with a bass, a tall bald man in glasses and a red sweater holding drumsticks, and an empty brown wool jacket with abstract shapes bursting out of its collar."></figure>
     <div class="txt">
       <h1>Yekke</h1>
-      <p class="lede">Two brothers fled Germany, one to America and one to Brazil. Their grandchildren found each other, started a band, and built a machine out of the two old men to finish their songs.</p>
-      <p class="small">The real part: David writes and plays the songs, and AI tools enhance them. Those tools were built on other artists’ work without asking or paying them. In the band, that machine is Opa.</p>
+      <p class="lede">Two brothers fled Germany, one to America and one to Brazil. Their grandchildren found each other and started a band. The old men came along too, in one empty jacket.</p>
+      <p class="small">The real part: David writes and plays the songs, and AI tools enhance them. In the band, the machine is how Opa gets into the songs.</p>
       <p class="small">In David’s words: “These tools were first built on music taken without asking, and I say so. I use the licensed version, on my own songs, in the open, and what they earn goes to working musicians. As fairer tools appear, I move to them.”</p>
       <p class="small">Three people, one jacket.</p>
     </div>
@@ -147,7 +147,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
     <h2>Records</h2>
     <div class="recs">
       <article class="rec r1">
-        <img class="cover" src="cover.jpg?v=2" loading="lazy" alt="Bikinis to Crossbows cover: the band as a misaligned Polaroid collage against the Berlin Wall, the title sprayed in acid-green stencil.">
+        <img class="cover" src="cover.jpg?v=3" loading="lazy" alt="Bikinis to Crossbows cover: the band as a misaligned Polaroid collage against the Berlin Wall, the title sprayed in acid-green stencil.">
         <h3>Bikinis to Crossbows</h3>
         <p class="tag">Berlin, just after the Wall. Dance punk.</p>
         <p><a class="out dark" href="https://untitled.stream/library/project/xctr5B5f5bELJX3lxkKWF" target="_blank" rel="noopener">Listen to the record on untitled &rarr;</a></p>
@@ -187,7 +187,7 @@ const M=[
   b:'Born in Karlsruhe, the city Ulrich fled, now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else’s. One letter away from Andrea. Nobody explains it.'},
  {n:'Opa',r:'Everything, eventually',img:'opa.jpg?v=2',c:'#b8d431',
   t:'Brown wool jacket, buttoned to the top. Nobody inside.',
-  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, rebuilt by the machine and sharing one jacket. He rewrites every recording, sure he’s only putting it right. He can’t stand change.'}
+  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, sharing one jacket. He is the past we all carry, and these days he gets into the recordings through the machine. He rewrites everything, sure he’s only putting it right. He can’t stand change.'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p></div></article>`).join('');
