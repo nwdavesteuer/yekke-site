@@ -175,7 +175,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
     <div>
       <p>For years these songs never sounded the way I heard them. Then the AI tools got good enough to enhance them, and the questions started. If a machine can make my voice sing what I can’t, is it still me? If a song moves you, how much should it matter who, or what, made it sound that way? And what do I owe the artists those tools learned from, who were never asked?</p>
       <p>I’m a designer at heart, so I work through questions by making things, where people can see. I use the licensed tools, on my own songs, and say exactly what they did. As fairer tools appear, I move to them. Whatever the records earn, if anything, goes to the people who helped make them and to working musicians.</p>
-      <p>In the band, the machine is Opa. He’s built from other people’s songs, voices and pictures, and he doesn’t know whose. Yekke is where these questions get played out loud.</p>
+      <p>In the band, the machine is Opa: our two grandfathers, rebuilt by it. Like the machine, he’s made of the past, from other people’s songs, voices and pictures, and he doesn’t know whose. Yekke is where these questions get played out loud.</p>
     </div>
   </div>
 </section>
@@ -247,7 +247,7 @@ const M=[
   b:'Born in Karlsruhe, the city Ulrich fled, and now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else\u2019s. The band\u2019s tie to Oliver.'},
  {n:'Opa',r:'Everything, eventually',img:'/inside/opa.jpg?v=55efee69',c:'#b8d431',
   t:'Brown wool jacket, buttoned to the top. Nobody inside.',
-  b:'The spirit of Ulrich and Rudolf. He lives in the recordings and rewrites them, sure he\u2019s improving them. He can\u2019t stand change.'}
+  b:'Ulrich and Rudolf, rebuilt by the machine. He rewrites every recording, sure he\u2019s only putting it right. He can\u2019t stand change.'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p></div></article>`).join('');
