@@ -83,6 +83,7 @@ audio{width:100%;margin-top:8px}
 .steinimg{width:min(280px,100%);flex:0 0 auto;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .out{color:var(--acid);font-weight:600}.out.dark{color:#1f1d1a;text-decoration:underline;text-underline-offset:3px}
 footer a.mail{color:var(--ink);font-weight:600}
+.who{margin:10px 0 0;font-size:15px;font-weight:600}.who a{color:var(--ink)}
 footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px}
 a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 </style>
@@ -96,8 +97,9 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
     <div class="txt">
       <h1>Yekke</h1>
       <p class="lede">Two brothers fled Germany, one to America and one to Brazil. Their grandchildren found each other and started a band. The old men came along too, in one empty jacket.</p>
-      <p class="small">The real part: David writes and plays the songs, and AI tools enhance them. In the band, the machine is how Opa gets into the songs.</p>
-      <p class="small">In David’s words: “These tools were first built on music taken without asking, and I say so. I use the licensed version, on my own songs, in the open, and what they earn goes to working musicians. As fairer tools appear, I move to them.”</p>
+      <p class="small">The real part: David writes the songs and records them himself, and AI tools enhance them. The vocals are his, sung by him and run through a model of his own voice. In the band, the machine is how Opa gets into the songs.</p>
+      <p class="small">In David’s words: “These tools were first built on music taken without asking, and I say so. I’ve only ever used the licensed version, on my own songs, in the open. If they ever earn anything, it goes to working musicians. As fairer tools appear, I move to them.”</p>
+      <p class="small">Everything here is a work in progress; the songs are pre-mix. <a class="out" href="/inside">Inside Yekke: what’s real and how it’s made &rarr;</a></p>
       <p class="small">Three people, one jacket.</p>
     </div>
   </div>
@@ -171,7 +173,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
   </div>
 </section>
 
-<footer>Write to Yekke: <a class="mail" href="mailto:yekke@b-zb.com">yekke@b-zb.com</a><br>Yekke. Songs by David. Music and paintings made with AI tools, from his recordings and photos of the band.</footer>
+<footer>Write to Yekke: <a class="mail" href="mailto:yekke@b-zb.com">yekke@b-zb.com</a><br>Yekke. Songs written and recorded by David, enhanced with AI tools. Paintings made with AI tools from photos of the band. A work in progress.</footer>
 
 <script>
 {
@@ -187,10 +189,10 @@ const M=[
   b:'Born in Karlsruhe, the city Ulrich fled, now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else’s. One letter away from Andrea. Nobody explains it.'},
  {n:'Opa',r:'Everything, eventually',img:'opa.jpg?v=2',c:'#b8d431',
   t:'Brown wool jacket, buttoned to the top. Nobody inside.',
-  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, sharing one jacket. He is the past we all carry, and these days he gets into the recordings through the machine. He rewrites everything, sure he’s only putting it right. He can’t stand change.'}
+  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, sharing one jacket. He is the past we all carry, and these days he gets into the recordings through the machine. He rewrites everything, sure he’s only putting it right. He can’t stand change.',l:'/inside#opa'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p></div></article>`).join('');
+document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p>${m.l?`<p class="who"><a href="${m.l}">Who is Opa? &rarr;</a></p>`:''}</div></article>`).join('');
 }
 </script>
 <script defer src="/_vercel/insights/script.js"></script>

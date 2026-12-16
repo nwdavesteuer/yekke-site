@@ -38,6 +38,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/conversation(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
