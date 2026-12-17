@@ -96,7 +96,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
     <figure><img src="hero.jpg?v=5" width="1400" height="1400" alt="Painting of the band standing flat against the Berlin Wall: a grey-haired man in a silver catsuit and skinny tie, a red-haired woman with a bass, a tall bald man in glasses and a red sweater holding drumsticks, and an empty brown wool jacket with abstract shapes bursting out of its collar."></figure>
     <div class="txt">
       <h1>Yekke</h1>
-      <p class="lede">Two brothers fled Germany, one to America and one to Brazil. Their grandchildren found each other and started a band. The old men came along too, in one empty jacket.</p>
+      <p class="lede">Two brothers fled Germany, one to America and one to Brazil. Their grandchildren found each other, started a band, and brought the old men with them, in one empty jacket.</p>
       <p class="small">The real part: David writes the songs and records them himself, and AI tools enhance them. The vocals are his, sung by him and run through a model of his own voice. In the band, the machine is how Opa gets into the songs.</p>
       <p class="small">In David’s words: “These tools were first built on music taken without asking, and I say so. I’ve only ever used the licensed version, on my own songs, in the open. If they ever earn anything, it goes to working musicians. As fairer tools appear, I move to them.”</p>
       <p class="small">Everything here is a work in progress; the songs are pre-mix. <a class="out" href="/inside">Inside Yekke: what’s real and how it’s made &rarr;</a></p>
@@ -189,7 +189,7 @@ const M=[
   b:'Born in Karlsruhe, the city Ulrich fled, now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else’s. One letter away from Andrea. Nobody explains it.'},
  {n:'Opa',r:'Everything, eventually',img:'opa.jpg?v=2',c:'#b8d431',
   t:'Brown wool jacket, buttoned to the top. Nobody inside.',
-  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, sharing one jacket. He is the past we all carry, and these days he gets into the recordings through the machine. He rewrites everything, sure he’s only putting it right. He can’t stand change.',l:'/inside#opa'}
+  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, and of everyone before them: what they handed down, and what they never talked about. He gets into the songs through David and through the machine. He rewrites everything, sure he’s only putting it right. He can’t stand change.',l:'/inside#opa'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p>${m.l?`<p class="who"><a href="${m.l}">Who is Opa? &rarr;</a></p>`:''}</div></article>`).join('');

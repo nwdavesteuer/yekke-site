@@ -112,7 +112,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 @media(max-width:1000px){.eras{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.eras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .eras figure{margin:0}
-.opafig{margin:18px 0 0;background:#f3ede2;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.22)}.opafig img{width:100%;display:block}
+.opafig{max-width:380px;margin:18px 0 0;background:#f3ede2;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.22)}.opafig img{width:100%;display:block}
 .eras img{aspect-ratio:1;object-fit:cover;width:100%}
 .eras figcaption{font-size:13px;line-height:1.3;margin-top:6px;color:var(--mute)}
 .eras figcaption b{display:block;color:var(--ink);font-size:14px}
@@ -146,7 +146,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
   <div class="wrap two">
     <div>
       <h2>The story</h2>
-      <p class="lead">Two brothers fled Germany. Their grandchildren started a band, and the old men came along in one empty jacket.</p>
+      <p class="lead">Two brothers fled Germany. Their grandchildren started a band, and brought the old men with them, in one empty jacket.</p>
     </div>
     <div>
       <p>It’s me on guitar and vocals, my cousin Andrea on bass, Andreas on drums, and Opa: the spirit of my grandfather Ulrich and his brother Rudolf, Andrea’s grandfather. In real life Andrea doesn’t play bass, and Andreas hasn’t played on these records (not yet).</p>
@@ -175,7 +175,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
     </div>
     <div>
       <p>For years these songs never sounded the way I heard them. Then AI tools made them sound way better to my ears, and it excited me and scared me in equal measure. If a machine can make my voice sing what I can’t, is it still me? If a song moves you, does it matter who, or what, made it sound that way? And what do I owe the artists those tools learned from, most of whom were never asked?</p>
-      <p>I don’t have answers, so I work in the open. I’m a designer at heart, and I think by making things. The songs start with people and end with people. I write them, the machine mutates them, and then we decide what to do with what comes back. Some of it we ignore completely, and some of it sends us off to try things ourselves. Everyone who works on the records is paid. I’ve only ever used the licensed tools, on my own songs, and each song says what they did, including that my vocals run through a model of my own voice. If the records ever earn anything, it goes to a fund for working musicians.</p>
+      <p>I don’t have answers, so I work in the open. I’m a designer at heart, and I think by making things. The songs start with people and end with people. I write, play and record them, the machine mutates them, and then we decide what to do with what comes back. Some of it we ignore completely, and some of it sends us off to try things ourselves. Everyone who works on the records is paid. I’ve only ever used the licensed tools, on my own songs, and each song says what they did, including that my vocals run through a model of my own voice. If the records ever earn anything, it goes to a fund for working musicians.</p>
       <p>In the band, these questions have a face: Opa.</p>
       <p><a href="/conversation">The hardest questions people ask me, in a conversation &rarr;</a></p>
     </div>
@@ -187,12 +187,12 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
     <div>
       <h2>Opa</h2>
       <p class="lead">A heavy brown wool jacket, buttoned to the top. Nobody inside.</p>
-      <figure class="opafig"><img src="/inside/vis_opa_wall.jpg?v=b7c38223" alt="Painting: an empty brown wool jacket floating in front of the wall, which has burst into bright abstract shapes and torn paper." loading="lazy"></figure>
+      <figure class="opafig"><img src="/inside/opa_icon.jpg?v=4ffac815" alt="Painting: a heavy brown wool jacket with nobody inside, floating in front of the Wall, coloured paper shapes and smoke rising from its collar." loading="lazy"></figure>
     </div>
     <div>
-      <p>Opa is the spirit of our grandfathers: Ulrich, who fled to America, and his brother Rudolf, who fled to Brazil. He’s also more than the two of them. He’s everything we carry from the people before us, the stubbornness, the formality and the fear, whether we asked for it or not.</p>
-      <p>He gets into the songs two ways. The first is through me. I write every song, and I bring him in without meaning to: in what I can’t let go of, in the old fears, in the way I want everything exactly right.</p>
-      <p>The second is through the machine. The AI tools I use have taken in a huge share of our cultural history, songs and stories and pictures, mostly without asking the people who made them. When I bring a song to them, that history answers back. That’s Opa too.</p>
+      <p>Opa is the spirit of our grandfathers, Ulrich and Rudolf, and of everyone before them: what they handed down, and what they never talked about. I carry them, and they get into the songs as one figure.</p>
+      <p>He gets in through me: in the melodies I keep coming back to, in the old stories under the new ones, and in the way I want everything exactly right.</p>
+      <p>And he gets in through the machine. The AI tools I use have taken in a huge share of our cultural history, songs and stories and pictures, mostly without asking the people who made them. When I bring a song to them, all of that history answers back.</p>
       <p>He rewrites everything, and he’s sure he’s only putting it right. That’s the Yekke joke: the biggest change of all, from someone who can’t stand change.</p>
       <p>When I hand a song over, he dresses it in old clothes that don’t fit. It comes back sounding like a thousand other songs, and whatever made it mine is gone. That’s what people mean by slop, and they’re right. When I stay with it, listening, pushing back, trying again, he adds a part I’d never have thought of, a trail opens, and sometimes it leads exactly where the song wanted to go. I decide whether to follow it.</p>
       <p><b>Hear it.</b> Waiting to Get In, as I recorded it at home:</p>
@@ -268,7 +268,7 @@ const M=[
   b:'Born in Karlsruhe, the city Ulrich fled, and now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else\u2019s. The band\u2019s tie to Oliver.'},
  {n:'Opa',r:'Everything, eventually',img:'/inside/opa.jpg?v=55efee69',c:'#b8d431',
   t:'Brown wool jacket, buttoned to the top. Nobody inside.',
-  b:'The spirit of Ulrich and Rudolf, and of everything we carry from the people before us. These days he gets into the recordings through the machine. He rewrites everything, sure he\u2019s only putting it right. He can\u2019t stand change.'}
+  b:'The spirit of Ulrich, Rudolf and everyone before them. He gets in through David and through the machine, and rewrites everything, sure he\u2019s only putting it right.'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p></div></article>`).join('');
