@@ -239,7 +239,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 <section class="band vis" id="visuals">
   <div class="wrap">
     <h2>Visuals</h2>
-    <p class="lead">The pictures are half the band. Every image starts from a real photo of us and gets pushed until it becomes a character.</p>
+    <p class="lead">The pictures are half the band. It all began with real photos of us, pushed until each of us became a character.</p>
     <h3 class="vh">This record’s world</h3>
     <p>The look for the first album is my love letter to <a href="https://en.wikipedia.org/wiki/Neo_Rauch" target="_blank" rel="noopener">Neo Rauch</a>, the Leipzig painter who grew up in East Germany. In his paintings, 1950s workers, soldiers from an older war and people from now share one field, and nobody notices the times don’t match. That’s how family history feels. When I ask the tools for his kind of world, they imitate a living painter who never agreed to it. It’s the same problem as the music.</p>
     <div class="vgal" style="grid-template-columns:1fr;max-width:640px">
@@ -269,7 +269,7 @@ const M=[
   b:'Born in Karlsruhe, the city Ulrich fled, and now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else\u2019s.'},
  {n:'Opa',r:'Everything, eventually',img:'/inside/opa.jpg?v=55efee69',c:'#b8d431',
   t:'Brown wool jacket, buttoned to the top. Nobody inside.',
-  b:'The spirit of Ulrich, Rudolf and everyone before them. He gets in through David and through the machine, and rewrites everything, sure he\u2019s only putting it right.'}
+  b:'The spirit of Ulrich, Rudolf and everyone before them. He gets in through David and through the machine, and tries to rewrite everything, sure he\u2019s only putting it right.'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p></div></article>`).join('');
