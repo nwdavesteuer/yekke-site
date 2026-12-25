@@ -44,6 +44,14 @@ nav a:hover,nav a:focus-visible{color:var(--acid)}
 .hero .lede{font-size:clamp(19px,2.1vw,23px);line-height:1.4;margin-bottom:18px}
 .hero .small{color:#c9c1b2}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{order:-1}}
+.hero .tagline{font:900 clamp(30px,4vw,48px)/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--pink);margin:0 0 16px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+@media(max-width:760px){.vids{grid-template-columns:1fr}}
+.vids p{margin:12px 0 0}
+.eras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(max-width:760px){.eras{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.eras figure{margin:0}.eras img{aspect-ratio:1;object-fit:cover;width:100%}
+.eras figcaption{font-size:14px;font-weight:600;margin-top:6px}
 h2{font-size:clamp(40px,6vw,64px);margin-bottom:22px}
 .members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
 @media(max-width:1000px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -89,56 +97,41 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 </style>
 </head>
 <body>
-<nav><b>Yekke</b><div><a href="#band">The band</a><a href="#listen">Listen</a><a href="#name">The name</a><a href="#records">Records</a></div></nav>
+<nav><b>Yekke</b><div><a href="#listen">Listen</a><a href="#band">The band</a><a href="#records">Records</a><a href="#name">The name</a><a href="/inside">Inside Yekke</a></div></nav>
 
 <header class="hero band">
   <div class="wrap">
     <figure><img src="hero.jpg?v=5" width="1400" height="1400" alt="Painting of the band standing flat against the Berlin Wall: a grey-haired man in a silver catsuit and skinny tie, a red-haired woman with a bass, a tall bald man in glasses and a red sweater holding drumsticks, and an empty brown wool jacket with abstract shapes bursting out of its collar."></figure>
     <div class="txt">
       <h1>Yekke</h1>
-      <p class="lede">Two brothers fled Germany, one to America and one to Brazil. Their grandchildren found each other, started a band, and brought the old men with them, in one empty jacket.</p>
+      <p class="tagline">A true story, an invented band.</p>
+      <p class="lede">Two brothers fled Germany, Ulrich to America and Rudolf to Brazil. Their grandchildren found each other, started a band, and brought the old men with them, in one empty jacket.</p>
       <p class="small">Everything here is a work in progress; the songs are pre-mix. <a class="out" href="/inside">Inside Yekke: what’s real and how it’s made &rarr;</a></p>
-      <p class="small">Three people, one jacket.</p>
     </div>
   </div>
 </header>
+
+<section class="band listen" id="listen">
+  <div class="wrap vids">
+      <div>
+        <h2>It’s Fear</h2>
+        <video src="its_fear_fullsong.mp4?v=lw4" poster="its_fear_poster.jpg?v=lw1" controls playsinline preload="none"></video>
+        <p class="tag">From Bikinis to Crossbows</p>
+        <p class="small">Full video, 3:24. An earlier version: the lead vocal is David’s, run through an AI model of his voice. <a class="out" href="https://untitled.stream/library/track/ItJLFX4I04oSyXoKihC8i" target="_blank" rel="noopener">Listen on untitled</a></p>
+      </div>
+      <div>
+        <h2>Maslow</h2>
+        <video src="maslow.mp4?v=m1" poster="maslow_poster.jpg?v=m1" controls playsinline preload="none"></video>
+        <p class="tag">From Great Adventure</p>
+        <p class="small">Lyric video, 3:37. An earlier version: the lead vocal is David’s, run through an AI model of his voice. <a class="out" href="https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q" target="_blank" rel="noopener">Listen to the work in progress on untitled</a></p>
+      </div>
+  </div>
+</section>
 
 <section class="band" id="band">
   <div class="wrap">
     <h2>The band</h2>
     <div class="members" id="members"></div>
-  </div>
-</section>
-
-<section class="name band" id="name">
-  <div class="wrap">
-    <div class="big">Yekke<span>from German <i>Jacke</i>, jacket (folk etymology)</span></div>
-    <div>
-      <p>Yekke is the Yiddish nickname for German Jews, above all the ones who fled in the 1930s. Wherever they landed, they kept wearing the wool jacket, even in the heat. Punctual. Formal. Not about to change.</p>
-      <p>The band took the name as a joke on itself. It still describes everyone in it, mostly the singer.</p>
-      <p>The jacket belongs to Opa. Nobody else wears one.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band listen" id="listen">
-  <div class="wrap">
-    <h2>It’s Fear</h2>
-    <div class="lgrid">
-      <video src="its_fear_fullsong.mp4?v=lw4" poster="its_fear_poster.jpg?v=lw1" controls playsinline preload="none"></video>
-      <div>
-        <p class="tag">From Bikinis to Crossbows</p>
-        <p class="small">Full video, 3:24. An earlier version: the lead vocal is David’s, run through an AI model of his voice. <a class="out" href="https://untitled.stream/library/track/ItJLFX4I04oSyXoKihC8i" target="_blank" rel="noopener">Listen on untitled</a></p>
-      </div>
-    </div>
-    <h2 style="margin-top:clamp(36px,5vw,64px)">Maslow</h2>
-    <div class="lgrid">
-      <video src="maslow.mp4?v=m1" poster="maslow_poster.jpg?v=m1" controls playsinline preload="none"></video>
-      <div>
-        <p class="tag">From Great Adventure</p>
-        <p class="small">Lyric video, 3:37. An earlier version: the lead vocal is David’s, run through an AI model of his voice. <a class="out" href="https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q" target="_blank" rel="noopener">Listen to the work in progress on untitled</a></p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -150,26 +143,45 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
         <img class="cover" src="cover.jpg?v=3" loading="lazy" alt="Bikinis to Crossbows cover: the band as a misaligned Polaroid collage against the Berlin Wall, the title sprayed in acid-green stencil.">
         <h3>Bikinis to Crossbows</h3>
         <p class="tag">Berlin, just after the Wall. Dance punk.</p>
-        <p><a class="out dark" href="https://untitled.stream/library/project/xctr5B5f5bELJX3lxkKWF" target="_blank" rel="noopener">Listen to the record on untitled &rarr;</a></p>
-        <p>In the story: old tapes from the band's Berlin years, out of the vault and back in circulation, not quite as they were recorded. Wiry guitar, a tight machine groove, and a singer performing looseness with great discipline.</p>
+        <p>In the story: old tapes from the band’s Berlin years, out of the vault and changed by Opa. Wiry guitar, machine groove, angsty.</p>
         <p>The title song sends two killers to heaven to get what’s coming to them. Heaven turns out to be a nightclub, and the doormen are from 1977.</p>
+        <p><a class="out dark" href="https://untitled.stream/library/project/xctr5B5f5bELJX3lxkKWF" target="_blank" rel="noopener">Listen to the work in progress &rarr;</a></p>
       </article>
       <article class="rec r2">
+        <img class="cover" src="/inside/era_2026.jpg?v=39f12ed1" loading="lazy" alt="The band as a colour woodcut, the look of Great Adventure.">
         <h3>Great Adventure</h3>
         <p class="tag">Now. Acoustic, with something at the edges.</p>
-        <p>Songs written on acoustic guitar, produced by David’s son Jonah. Opa keeps letting ghosts in, and the record never sorts out which one is which.</p>
+        <p>Written on acoustic guitar and produced by David’s son Jonah. Much of it comes out of losing a friend. Opa keeps letting ghosts into the recordings and never sorts out which is which.</p>
         <ul><li>Great Adventure</li><li>Better Place</li><li>Who Calls</li><li>Affairs</li><li>Maslow</li></ul>
+        <p style="margin-top:14px"><a class="out dark" href="https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q" target="_blank" rel="noopener">Listen to the work in progress &rarr;</a></p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band" id="made">
+<section class="band" id="eras" style="background:var(--card)">
   <div class="wrap">
-    <h2>How it’s made</h2>
-    <p>In David’s words: “I wrote these songs. I used AI to try out where they could go, and now I’m going back through them, putting what it made next to my own recordings and working out what stays. The lead vocals are going back to my own voice, the way I recorded it. Some of what the AI made may stay, mostly backing vocals, maybe some bass. I’m in the middle of it. Each song will say what’s on it.</p>
-    <p>These tools were first built on music taken without asking, and I say so. I’ve only ever used the licensed version, on my own songs, in the open. If the records ever earn anything, it goes to working musicians. As fairer tools appear, I move to them.”</p>
-    <p>The paintings and videos are made with AI tools too, starting from photos of the band.</p>
+    <h2>Shape-shifting</h2>
+    <p>Opa keeps dragging the band into other German eras, and each one repaints them.</p>
+    <div class="eras">
+      <figure><img src="/inside/era_home.jpg?v=81ea5a0f" alt="The four band members painted in the first album look: Neo Rauch. The world of Bikinis to Crossbows." loading="lazy"><figcaption>First album</figcaption></figure>
+      <figure><img src="/inside/era_1926.jpg?v=31adf5ca" alt="The four band members painted in the 1926 look: Weimar. We become Grosz caricatures." loading="lazy"><figcaption>1926</figcaption></figure>
+      <figure><img src="/inside/era_1936.jpg?v=4e9b27eb" alt="The four band members painted in the 1936 look: Exile. We get cut up and pasted back wrong." loading="lazy"><figcaption>1936</figcaption></figure>
+      <figure><img src="/inside/era_1977.jpg?v=c451e4e1" alt="The four band members painted in the 1977 look: German Autumn. We end up sprayed on a wall." loading="lazy"><figcaption>1977</figcaption></figure>
+      <figure><img src="/inside/era_1991.jpg?v=1937aa59" alt="The four band members painted in the 1991 look: After the Wall. We get photocopied." loading="lazy"><figcaption>1991</figcaption></figure>
+      <figure><img src="/inside/era_2026.jpg?v=39f12ed1" alt="The four band members painted in the Now look: Woodcut, the world of Great Adventure." loading="lazy"><figcaption>Now</figcaption></figure>
+    </div>
+    <p><a class="out dark" style="color:var(--ink)" href="/inside#visuals">What happens in each one &rarr;</a></p>
+  </div>
+</section>
+
+<section class="name band" id="name">
+  <div class="wrap">
+    <div class="big">Yekke<span>from German <i>Jacke</i>, jacket (folk etymology)</span></div>
+    <div>
+      <p>Yekke (say YEH-keh) is the Yiddish nickname for German Jews, above all the ones who left in the 1930s: punctual, formal, a bit stiff, still in a jacket in the heat. It started as a jab. The Yekkes wore it with pride.</p>
+      <p>It describes Opa and, if he’s honest, David. The jacket belongs to Opa. Nobody else wears one.</p>
+    </div>
   </div>
 </section>
 
@@ -180,6 +192,15 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
   </div>
 </section>
 
+<section class="band" id="made">
+  <div class="wrap">
+    <h2>How it’s made</h2>
+    <p>In David’s words: “I wrote these songs. I used AI to try out where they could go, and now I’m going back through them, putting what it made next to my own recordings and working out what stays. The lead vocals are going back to my own voice, the way I recorded it. Some of what the AI made may stay, mostly backing vocals, maybe some bass. I’m in the middle of it. Each song will say what’s on it.</p>
+    <p>These tools were first built on music taken without asking, and I say so. I’ve only ever used the licensed version, on my own songs, in the open. If the records ever earn anything, it goes to working musicians. As fairer tools appear, I move to them.”</p>
+    <p>The paintings and videos are made with AI tools too, starting from photos of the band. <a class="out dark" style="color:var(--ink)" href="/inside">More on Inside Yekke &rarr;</a></p>
+  </div>
+</section>
+
 <footer>Write to Yekke: <a class="mail" href="mailto:yekke@b-zb.com">yekke@b-zb.com</a><br>Yekke. Songs written and recorded by David. Paintings and videos made with AI tools, starting from photos of the band. <a class="mail" href="#made">How it’s made</a>. A work in progress.</footer>
 
 <script>
@@ -187,16 +208,16 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 const M=[
  {n:'David',r:'Guitar, lead vocals',img:'david.jpg?v=5',c:'#c9cdd1',
   t:'Silver catsuit. Skinny black tie. Hair at attention. Never a jacket.',
-  b:'The grandson who went back. Grew up in Milwaukee, lived in Germany, and settled in California. He would like to seem easygoing. He has thought about it a lot.'},
+  b:'Ulrich’s grandson, the one who went back to Germany. Controlling, a bit self-important, and very sure of his taste. He would like to seem easygoing, and has thought about it a lot. The truest Yekke in the band.'},
  {n:'Andrea',r:'Bass, in the story',img:'andrea.jpg?v=2',c:'#d9a09c',
   t:'Red hair (Opa’s idea). Big earrings. Pink stripes.',
-  b:'David’s cousin, from the branch that went to Brazil. The band’s spiritual core. She carries the family’s rabbinic tradition. The only member who doesn’t have to work at being relaxed, which the others find hard to forgive.'},
+  b:'Rudolf’s granddaughter, from the branch that went to Brazil. The band’s spiritual core: she carries the family’s rabbinic tradition. The only member who doesn’t have to work at being relaxed, which the others find hard to forgive.'},
  {n:'Andreas',r:'Drums, in the story',img:'andreas.jpg?v=3',c:'#9e3b2f',
   t:'Bald. Rimless titanium glasses. Red sweater. Tallest.',
-  b:'Born in Karlsruhe, the city Ulrich fled, now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else’s. One letter away from Andrea. Nobody explains it.'},
+  b:'Born in Karlsruhe, the city Ulrich fled, and now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else’s.'},
  {n:'Opa',r:'Everything, eventually',img:'opa.jpg?v=2',c:'#b8d431',
   t:'Brown wool jacket, buttoned to the top. Nobody inside.',
-  b:'The spirit of both grandfathers, one who went to America and one who went to Brazil, and of everyone before them: what they handed down, and what they never talked about. He gets into the songs through David and through the machine. He tries to rewrite everything, sure he’s only putting it right. He can’t stand change.',l:'/inside#opa'}
+  b:'The spirit of Ulrich, Rudolf and everyone before them. He gets in through David and through the machine, and tries to rewrite everything, sure he’s only putting it right.',l:'/inside#opa'}
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p>${m.l?`<p class="who"><a href="${m.l}">Who is Opa? &rarr;</a></p>`:''}</div></article>`).join('');
