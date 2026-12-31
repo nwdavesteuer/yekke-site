@@ -42,11 +42,16 @@ for s in songs:
         continue
     if not private and not preview and 'locked' in s:  # not public yet: only the page behind the password
         continue
+    # the still with a quote in it stays off public pages until the person quoted has agreed ("quote_public": true)
+    quoted = 'quote' in s and (private or preview or s['quote_public'])
+    if quoted:
+        s = {**s, 'poster': s['quote_poster'], 'tall_poster': s['quote_tall_poster']}
     if private:
         s = {**s, 'video': '/private' + s['video'], 'poster': '/private' + s['poster'],
              **{k: '/private' + s[k] for k in ('phone', 'tall', 'tall_poster') if k in s}}
     text = entry(s['slug'])
-    values = {k: e(v) for k, v in s.items()}
+    values = {k: e(v) for k, v in s.items() if isinstance(v, str)}
+    values['quote_label'] = f'. On the still: {e(s["quote"])}' if quoted else ''
     values['journal'] = f'<article class="journal">{text}</article>' if text else ''
     # an upright phone gets the vertical cut; the still follows by script, since poster can't be chosen in HTML
     tall = f'<source src="{e(s["tall"])}" media="(max-width: 760px) and (orientation: portrait)" type="video/mp4">' if 'tall' in s else ''

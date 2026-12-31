@@ -12,3 +12,6 @@ One page per song that has a video, at `/songs/<slug>`.
 A song with `"locked"` in `songs.json` has no public page; the other pages link to its password page and say "Coming soon".
 To launch Attention: remove `locked`, move its video and still out of `public/private/`, and point the homepage card at `/songs/attention` without the "Coming soon" label.
 `middleware.js` (repo root) puts everything under `/private/` behind a password.
+
+The tree with Yael's line cut into it (`songs/quote-stills/`) is on the locked Attention page only. Once Yael agrees to be quoted and named in public:
+copy both pictures to `public/`, set `SHOW_QUOTE` to `true` in `middleware.js` (the password page), and use `attention_still_quote.jpg` on the homepage card, with the line in its alt text and the "Coming soon" label moved to the bottom left, clear of the words. At launch, also set `quote_public` to `true` in `songs.json`.
