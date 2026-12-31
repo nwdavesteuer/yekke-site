@@ -10,5 +10,5 @@ One page per song that has a video, at `/songs/<slug>`.
 - `python3 songs/build.py --preview DIR` writes the pages to DIR and marks where missing entries go.
 
 A song with `"locked"` in `songs.json` has no public page; the other pages link to its password page and say "Coming soon".
-To launch Attention: remove `locked`, move its video and still out of `public/private/`, and swap the "coming soon" block on the homepage for a player.
+To launch Attention: remove `locked`, move its video and still out of `public/private/`, and point the homepage card at `/songs/attention` without the "Coming soon" label.
 `middleware.js` (repo root) puts everything under `/private/` behind a password.
