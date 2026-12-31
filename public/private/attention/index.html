@@ -27,6 +27,7 @@ nav b{font-size:30px;color:#d9a09c}
 h1{font-size:clamp(64px,11vw,150px);color:var(--c)}
 .tag{color:#d9a09c;font-weight:600;margin:8px 0 0}
 video{display:block;background:#000;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 60px)}
+@media(max-width:760px) and (orientation:portrait){.tall video{aspect-ratio:9/16;max-height:none}}
 .about{font-size:15px;line-height:1.55;color:#b3ab9c;max-width:60ch;margin:16px 0 0}.about a{color:#b8d431;font-weight:600}
 .journal{max-width:calc(62ch + 32px)}
 .journal p{margin:0 0 1.1em}.journal h2{font-size:36px;margin:1.2em 0 .5em}
@@ -45,8 +46,9 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px}
 <body>
 <nav><a href="/"><b>Yekke</b></a><a href="/">Back to the band</a></nav>
 <main>
-<section class="top">
-<video poster="/private/attention_poster.jpg?v=tree1" controls playsinline preload="none" aria-label="Attention, music video"><source src="/private/attention_phone.mp4?v=web1" media="(max-width: 760px)" type="video/mp4"><source src="/private/attention.mp4?v=web1" type="video/mp4"></video>
+<section class="top tall">
+<video poster="/private/attention_poster.jpg?v=tree1" controls playsinline preload="none" aria-label="Attention, music video"><source src="/private/attention_vertical.mp4?v=web1" media="(max-width: 760px) and (orientation: portrait)" type="video/mp4"><source src="/private/attention_phone.mp4?v=web1" media="(max-width: 760px)" type="video/mp4"><source src="/private/attention.mp4?v=web1" type="video/mp4"></video>
+<script>if(matchMedia('(max-width: 760px) and (orientation: portrait)').matches)document.querySelector('video').poster='/private/attention_poster_vertical.jpg?v=tree1'</script>
 <div class="in">
   <h1>Attention</h1>
   <p class="tag">From Great Adventure</p>

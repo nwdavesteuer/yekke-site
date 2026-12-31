@@ -44,12 +44,17 @@ for s in songs:
         continue
     if private:
         s = {**s, 'video': '/private' + s['video'], 'poster': '/private' + s['poster'],
-             **({'phone': '/private' + s['phone']} if 'phone' in s else {})}
+             **{k: '/private' + s[k] for k in ('phone', 'tall', 'tall_poster') if k in s}}
     text = entry(s['slug'])
     values = {k: e(v) for k, v in s.items()}
     values['journal'] = f'<article class="journal">{text}</article>' if text else ''
+    # an upright phone gets the vertical cut; the still follows by script, since poster can't be chosen in HTML
+    tall = f'<source src="{e(s["tall"])}" media="(max-width: 760px) and (orientation: portrait)" type="video/mp4">' if 'tall' in s else ''
+    values['tall'] = ' tall' if tall else ''
+    values['tall_script'] = ("<script>if(matchMedia('(max-width: 760px) and (orientation: portrait)').matches)"
+                             f"document.querySelector('video').poster='{s['tall_poster']}'</script>\n") if tall else ''
     small = f'<source src="{e(s["phone"])}" media="(max-width: 760px)" type="video/mp4">' if 'phone' in s else ''
-    values['sources'] = f'{small}<source src="{e(s["video"])}" type="video/mp4">'
+    values['sources'] = f'{tall}{small}<source src="{e(s["video"])}" type="video/mp4">'
     values['others'] = ''.join(
         f'<a href="{e(o.get("locked") or "/songs/" + o["slug"])}"><img src="{e("/attention_still.jpg?v=tree1" if "locked" in o else o["poster"])}" alt="" loading="lazy">'
         f'<b>{e(o["title"])}</b><span>{"Coming soon" if "locked" in o else e(o["album"])}</span></a>'
