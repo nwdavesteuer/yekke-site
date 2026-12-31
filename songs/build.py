@@ -63,6 +63,8 @@ for s in songs:
     if private:  # other song pages aren't public yet, and nothing should index or preview this one
         page = re.sub(r'<section class="more">.*?</section>\n', '', page, flags=re.S)
         page = re.sub(r'<(?:meta property="og:|link rel="canonical")[^>]*>\n', '', page)
+        # someone already unlocked can still arrive by a link with the password in it: clear the address bar
+        page = page.replace('</body>', "<script>if(location.hash.startsWith('#k='))history.replaceState(null,'',location.pathname)</script>\n</body>", 1)
         page = page.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
     dest = out / s['slug'] / 'index.html'
     dest.parent.mkdir(parents=True, exist_ok=True)
