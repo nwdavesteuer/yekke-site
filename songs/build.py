@@ -40,6 +40,8 @@ template = (HERE / 'template.html').read_text(encoding='utf-8')
 for s in songs:
     if private and s['slug'] != private:
         continue
+    if not private and not preview and 'locked' in s:  # not public yet: only the page behind the password
+        continue
     if private:
         s = {**s, 'video': '/private' + s['video'], 'poster': '/private' + s['poster'],
              **({'phone': '/private' + s['phone']} if 'phone' in s else {})}
@@ -49,7 +51,8 @@ for s in songs:
     small = f'<source src="{e(s["phone"])}" media="(max-width: 760px)" type="video/mp4">' if 'phone' in s else ''
     values['sources'] = f'{small}<source src="{e(s["video"])}" type="video/mp4">'
     values['others'] = ''.join(
-        f'<a href="/songs/{o["slug"]}"><img src="{e(o["poster"])}" alt="" loading="lazy"><b>{e(o["title"])}</b><span>{e(o["album"])}</span></a>'
+        f'<a href="{e(o.get("locked") or "/songs/" + o["slug"])}"><img src="{e("/attention_still.jpg?v=tree1" if "locked" in o else o["poster"])}" alt="" loading="lazy">'
+        f'<b>{e(o["title"])}</b><span>{"Coming soon" if "locked" in o else e(o["album"])}</span></a>'
         for o in songs if o['slug'] != s['slug'])
     page = re.sub(r'\{\{(\w+)\}\}', lambda m: values[m[1]], template)
     if private:  # other song pages aren't public yet, and nothing should index or preview this one
