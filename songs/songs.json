@@ -1,10 +1,10 @@
 [
  {"slug":"attention","title":"Attention","album":"Great Adventure","color":"#c79a45",
-  "video":"/attention.mp4?v=wide18","poster":"/attention_poster.jpg?v=tree1","length":"3:30",
-  "about":"The pictures are David’s own footage and photographs, carved like a woodcut by code written with an AI tool. The hilltop is disguised, to protect the place. The words are in Arabic, Hebrew and English.",
+  "video":"/attention.mp4?v=web1","phone":"/attention_phone.mp4?v=web1","poster":"/attention_poster.jpg?v=tree1","length":"3:30",
+  "about":"The pictures are David’s own footage and photographs, carved like a woodcut. The hilltop is disguised, to protect the place. The words are in Arabic, Hebrew and English.",
   "listen":"https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q"},
  {"slug":"its-fear","title":"It’s Fear","album":"Bikinis to Crossbows","color":"#b8d431",
-  "video":"/its_fear_fullsong.mp4?v=lw4","poster":"/its_fear_poster.jpg?v=lw1","length":"3:24",
+  "video":"/its_fear_fullsong.mp4?v=lw5","poster":"/its_fear_poster.jpg?v=lw1","length":"3:24",
   "about":"An earlier version: the lead vocal is David’s, run through an AI model of his voice. The video is made with AI tools, starting from photos of the band.",
   "listen":"https://untitled.stream/library/track/ItJLFX4I04oSyXoKihC8i"},
  {"slug":"maslow","title":"Maslow","album":"Great Adventure","color":"#c79a45",

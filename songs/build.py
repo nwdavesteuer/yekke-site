@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Build public/songs/<slug>/index.html from songs.json and journal/<slug>.md."""
+"""Build public/songs/<slug>/index.html from songs.json and journal/<slug>.md.
+
+--private SLUG builds one page behind the password, at public/private/<slug>/.
+--preview DIR builds every page into DIR and marks missing entries.
+"""
 import html, json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
 preview = sys.argv[1:2] == ['--preview']
-out = Path(sys.argv[2]) if preview else HERE.parent / 'public' / 'songs'
+private = sys.argv[2] if sys.argv[1:2] == ['--private'] else ''
+out = Path(sys.argv[2]) if preview else HERE.parent / 'public' / ('private' if private else 'songs')
 e = html.escape
 
 
@@ -33,13 +38,24 @@ def entry(slug):
 songs = json.loads((HERE / 'songs.json').read_text(encoding='utf-8'))
 template = (HERE / 'template.html').read_text(encoding='utf-8')
 for s in songs:
+    if private and s['slug'] != private:
+        continue
+    if private:
+        s = {**s, 'video': '/private' + s['video'], 'poster': '/private' + s['poster'],
+             **({'phone': '/private' + s['phone']} if 'phone' in s else {})}
     text = entry(s['slug'])
     values = {k: e(v) for k, v in s.items()}
     values['journal'] = f'<article class="journal">{text}</article>' if text else ''
+    small = f'<source src="{e(s["phone"])}" media="(max-width: 760px)" type="video/mp4">' if 'phone' in s else ''
+    values['sources'] = f'{small}<source src="{e(s["video"])}" type="video/mp4">'
     values['others'] = ''.join(
         f'<a href="/songs/{o["slug"]}"><img src="{e(o["poster"])}" alt="" loading="lazy"><b>{e(o["title"])}</b><span>{e(o["album"])}</span></a>'
-        for o in songs if o is not s)
+        for o in songs if o['slug'] != s['slug'])
     page = re.sub(r'\{\{(\w+)\}\}', lambda m: values[m[1]], template)
+    if private:  # other song pages aren't public yet, and nothing should index or preview this one
+        page = re.sub(r'<section class="more">.*?</section>\n', '', page, flags=re.S)
+        page = re.sub(r'<(?:meta property="og:|link rel="canonical")[^>]*>\n', '', page)
+        page = page.replace('<title>', '<meta name="robots" content="noindex">\n<title>', 1)
     dest = out / s['slug'] / 'index.html'
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(page, encoding='utf-8')
