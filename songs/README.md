@@ -9,5 +9,6 @@ One page per song that has a video, at `/songs/<slug>`.
 - `python3 songs/build.py --private attention` writes the Attention page behind the password, with its video and still in `public/private/`.
 - `python3 songs/build.py --preview DIR` writes the pages to DIR and marks where missing entries go.
 
-`home-draft.html` is the homepage with Attention on it. It replaces `public/index.html` when Attention goes public.
+A song with `"locked"` in `songs.json` has no public page; the other pages link to its password page and say "Coming soon".
+To launch Attention: remove `locked`, move its video and still out of `public/private/`, and swap the "coming soon" block on the homepage for a player.
 `middleware.js` (repo root) puts everything under `/private/` behind a password.
