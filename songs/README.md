@@ -1,0 +1,9 @@
+# Song pages
+
+One page per song that has a video, at `/songs/<slug>`.
+
+- `songs.json`: title, album, video and credits for each song.
+- `journal/<slug>.md`: David's entry, in his words only. First line `date: 31 December 2026`, then a blank line, then the text.
+  Paragraphs, `## headings`, `*italics*`, `[links](https://…)` and `![alt](/picture.jpg)` work.
+- `python3 songs/build.py` writes the pages into `public/songs/`. An empty entry leaves the journal part off the page.
+- `python3 songs/build.py --preview DIR` writes the pages to DIR and marks where missing entries go.
