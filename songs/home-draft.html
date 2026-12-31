@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yekke</title>
+<meta name="description" content="Yekke: three people and one jacket. Two brothers fled Germany; their grandchildren started a band and brought the old men along, in one empty jacket.">
+<meta property="og:title" content="Yekke">
+<meta property="og:description" content="Three people, one jacket.">
+<meta property="og:image" content="https://yekke-site.vercel.app/og.jpg?v=2">
+<meta property="og:url" content="https://yekke-site.vercel.app/">
+<link rel="canonical" href="https://yekke-site.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234f6577'/%3E%3Ctext x='16' y='25' font-family='Impact,sans-serif' font-size='24' font-weight='900' fill='%23b8d431' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e6dccb,#1c2228);--ink:light-dark(#1f1d1a,#ece4d6);--mute:light-dark(#5b5448,#b3ab9c);
+--slate:light-dark(#4f6577,#2b3742);--pink:#d9a09c;--ochre:#c79a45;--acid:#b8d431;--card:light-dark(#efe7d9,#252d35);--line:light-dark(#cbbfa9,#36414b)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Big Shoulders Stencil Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+p{margin:0 0 .8em;max-width:66ch}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);background:var(--slate);color:#ece4d6}
+nav b{font:900 30px/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--pink);letter-spacing:.02em}
+nav div{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#ece4d6;text-decoration:none;font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--acid)}
+@media(max-width:560px){nav{flex-direction:column;align-items:flex-start;gap:8px}nav div{gap:6px 16px;font-size:15px}}
+.hero{background:var(--slate);color:#ece4d6;padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero figure{margin:0;transform:rotate(-1.2deg);background:#f3ede2;padding:12px 12px 44px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero figure img{width:100%;max-height:min(72vh,760px);object-fit:cover;object-position:50% 40%}
+.hero h1{font-size:clamp(84px,15vw,190px);color:var(--acid);margin-bottom:14px}
+.hero .lede{font-size:clamp(19px,2.1vw,23px);line-height:1.4;margin-bottom:18px}
+.hero .small{color:#c9c1b2}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{order:-1}}
+.hero .tagline{font:900 clamp(30px,4vw,48px)/1 "Big Shoulders Stencil Display",Impact,sans-serif;color:var(--pink);margin:0 0 16px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+@media(max-width:760px){.vids{grid-template-columns:1fr}}
+.vids p{margin:12px 0 0}
+.att{background:#1d1916;color:#ece4d6;padding-block:0}
+.att video{max-width:1240px;margin:0 auto}
+.att .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(24px,5vw,72px);align-items:end;padding-block:clamp(20px,3vw,40px) clamp(32px,5vw,72px)}
+.att h2{font-size:clamp(64px,10vw,140px);color:var(--ochre);margin-bottom:10px}
+.att .tag{font-weight:600;color:var(--pink);margin-bottom:14px}
+.att .lede{font-size:clamp(20px,2.2vw,26px);line-height:1.4;max-width:30ch;margin:0}
+.att .small{color:#b3ab9c;font-size:15px;max-width:48ch}
+@media(max-width:760px){.att{padding-inline:0}.att .wrap{grid-template-columns:1fr;padding-inline:16px;gap:16px}.att .lede{max-width:none}}
+.new{margin:0 0 18px}.new a{display:inline-block;background:var(--acid);color:#1f1d1a;font-weight:600;text-decoration:none;padding:10px 16px}
+.new a:hover{background:#ece4d6}
+.eras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(max-width:760px){.eras{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.eras figure{margin:0}.eras img{aspect-ratio:1;object-fit:cover;width:100%}
+.eras figcaption{font-size:14px;font-weight:600;margin-top:6px}
+h2{font-size:clamp(40px,6vw,64px);margin-bottom:22px}
+.members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+@media(max-width:1000px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.members{grid-template-columns:1fr}}
+.m{background:var(--card);border:1px solid var(--line)}
+.m img{aspect-ratio:3/4;object-fit:cover;width:100%;border-bottom:6px solid var(--c)}
+.m:nth-child(4) img{transform:translate(4px,-3px) rotate(.8deg)}
+.m div{padding:16px 18px 20px}
+.m h3{font-size:42px}
+.m .role{font-weight:600;margin:2px 0 10px;color:var(--mute)}
+.m p{font-size:16px}
+.m .traits{font-size:14px;color:var(--mute);margin:0}
+.name{background:var(--ochre);color:#1f1d1a}
+.name .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,60px);align-items:start}
+.name .big{font:900 clamp(56px,9vw,120px)/.95 "Big Shoulders Stencil Display",Impact,sans-serif}
+.name .big span{display:block;font-size:.4em;font-family:"Work Sans",sans-serif;font-weight:500;margin-top:10px}
+@media(max-width:760px){.name .wrap{grid-template-columns:1fr}}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+@media(max-width:760px){.recs{grid-template-columns:1fr}}
+.rec{padding:clamp(20px,3vw,34px);color:#1f1d1a}
+.rec h3{font-size:clamp(36px,5vw,54px);margin-bottom:6px}
+.rec .tag{font-weight:600;margin-bottom:14px}
+.r1{background:var(--pink)}.r2{background:#a9b6a0}
+.rec ul{margin:12px 0 0;padding-left:20px}
+.stein{background:var(--slate);color:#ece4d6}
+.stein .wrap{display:flex;gap:clamp(20px,4vw,60px);align-items:center;flex-wrap:wrap}
+.stein p{font-size:clamp(19px,2.2vw,24px);line-height:1.45;flex:1 1 320px}
+.listen{background:#2a2a2a;color:#ece4d6}
+.listen h2{color:var(--acid)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:760px){.lgrid{grid-template-columns:1fr}}
+video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+audio{width:100%;margin-top:8px}
+.listen .tag{font-weight:600;color:var(--pink)}
+.listen .small{color:#b3ab9c;font-size:14px}
+.cover{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.steinimg{width:min(280px,100%);flex:0 0 auto;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.out{color:var(--acid);font-weight:600}.out.dark{color:#1f1d1a;text-decoration:underline;text-underline-offset:3px}
+footer a.mail{color:var(--ink);font-weight:600}
+.who{margin:10px 0 0;font-size:15px;font-weight:600}.who a{color:var(--ink)}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px}
+a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+</style>
+</head>
+<body>
+<nav><b>Yekke</b><div><a href="#attention">Attention</a><a href="#listen">Listen</a><a href="#band">The band</a><a href="#records">Records</a><a href="#name">The name</a><a href="/inside">Inside Yekke</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <figure><img src="hero.jpg?v=5" width="1400" height="1400" alt="Painting of the band standing flat against the Berlin Wall: a grey-haired man in a silver catsuit and skinny tie, a red-haired woman with a bass, a tall bald man in glasses and a red sweater holding drumsticks, and an empty brown wool jacket with abstract shapes bursting out of its collar."></figure>
+    <div class="txt">
+      <h1>Yekke</h1>
+      <p class="tagline">A true story, an invented band.</p>
+      <p class="lede">Two brothers fled Germany, Ulrich to America and Rudolf to Brazil. Their grandchildren found each other, started a band, and brought the old men with them, in one empty jacket.</p>
+      <p class="new"><a href="#attention">New video: Attention &darr;</a></p>
+      <p class="small">Everything here is a work in progress; the songs are pre-mix. <a class="out" href="/inside">Inside Yekke: what’s real and how it’s made &rarr;</a></p>
+    </div>
+  </div>
+</header>
+
+<section class="band att" id="attention">
+  <video src="attention.mp4?v=wide18" poster="attention_poster.jpg?v=tree1" controls playsinline preload="none" aria-label="Attention, music video"></video>
+  <div class="wrap">
+    <div>
+      <h2>Attention</h2>
+      <p class="tag">New, from Great Adventure</p>
+      <p class="lede">A song about standing beside people, and what it takes to keep looking.</p>
+    </div>
+    <div>
+      <p>The pictures are David’s own footage and photographs, carved like a woodcut. The color comes in where the attention rests.</p>
+      <p class="small">Full video, 3:30. Sung in English, with the words in Arabic, Hebrew and English.</p>
+      <p><a class="out" href="/songs/attention">The song and David’s journal &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band listen" id="listen">
+  <div class="wrap vids">
+      <div>
+        <h2>It’s Fear</h2>
+        <video src="its_fear_fullsong.mp4?v=lw4" poster="its_fear_poster.jpg?v=lw1" controls playsinline preload="none"></video>
+        <p class="tag">From Bikinis to Crossbows</p>
+        <p class="small">Full video, 3:24. An earlier version: the lead vocal is David’s, run through an AI model of his voice. <a class="out" href="https://untitled.stream/library/track/ItJLFX4I04oSyXoKihC8i" target="_blank" rel="noopener">Listen on untitled</a></p>
+        <p><a class="out" href="/songs/its-fear">More about It’s Fear &rarr;</a></p>
+      </div>
+      <div>
+        <h2>Maslow</h2>
+        <video src="maslow.mp4?v=m1" poster="maslow_poster.jpg?v=m1" controls playsinline preload="none"></video>
+        <p class="tag">From Great Adventure</p>
+        <p class="small">Lyric video, 3:37. An earlier version: the lead vocal is David’s, run through an AI model of his voice. <a class="out" href="https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q" target="_blank" rel="noopener">Listen to the work in progress on untitled</a></p>
+        <p><a class="out" href="/songs/maslow">More about Maslow &rarr;</a></p>
+      </div>
+  </div>
+</section>
+
+<section class="band" id="band">
+  <div class="wrap">
+    <h2>The band</h2>
+    <div class="members" id="members"></div>
+  </div>
+</section>
+
+<section class="band" id="records">
+  <div class="wrap">
+    <h2>Records</h2>
+    <div class="recs">
+      <article class="rec r1">
+        <img class="cover" src="cover.jpg?v=3" loading="lazy" alt="Bikinis to Crossbows cover: the band as a misaligned Polaroid collage against the Berlin Wall, the title sprayed in acid-green stencil.">
+        <h3>Bikinis to Crossbows</h3>
+        <p class="tag">Berlin, just after the Wall. Dance punk.</p>
+        <p>In the story: old tapes from the band’s Berlin years, out of the vault and changed by Opa. Wiry guitar, machine groove, angsty.</p>
+        <p>The title song sends two killers to heaven to get what’s coming to them. Heaven turns out to be a nightclub, and the doormen are from 1977.</p>
+        <p><a class="out dark" href="https://untitled.stream/library/project/xctr5B5f5bELJX3lxkKWF" target="_blank" rel="noopener">Listen to the work in progress &rarr;</a></p>
+      </article>
+      <article class="rec r2">
+        <img class="cover" src="/inside/era_2026.jpg?v=39f12ed1" loading="lazy" alt="The band as a colour woodcut, the look of Great Adventure.">
+        <h3>Great Adventure</h3>
+        <p class="tag">Now. Acoustic, with something at the edges.</p>
+        <p>Written on acoustic guitar and produced by David’s son Jonah. Much of it comes out of losing a friend. Opa keeps letting ghosts into the recordings and never sorts out which is which.</p>
+        <ul><li>Great Adventure</li><li>Better Place</li><li>Who Calls</li><li>Affairs</li><li>Maslow</li><li>Attention</li></ul>
+        <p style="margin-top:14px"><a class="out dark" href="https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q" target="_blank" rel="noopener">Listen to the work in progress &rarr;</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="eras" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Shape-shifting</h2>
+    <p>Opa keeps dragging the band into other German eras, and each one repaints them.</p>
+    <div class="eras">
+      <figure><img src="/inside/era_home.jpg?v=81ea5a0f" alt="The four band members painted in the first album look: Neo Rauch. The world of Bikinis to Crossbows." loading="lazy"><figcaption>First album</figcaption></figure>
+      <figure><img src="/inside/era_1926.jpg?v=31adf5ca" alt="The four band members painted in the 1926 look: Weimar. We become Grosz caricatures." loading="lazy"><figcaption>1926</figcaption></figure>
+      <figure><img src="/inside/era_1936.jpg?v=4e9b27eb" alt="The four band members painted in the 1936 look: Exile. We get cut up and pasted back wrong." loading="lazy"><figcaption>1936</figcaption></figure>
+      <figure><img src="/inside/era_1977.jpg?v=c451e4e1" alt="The four band members painted in the 1977 look: German Autumn. We end up sprayed on a wall." loading="lazy"><figcaption>1977</figcaption></figure>
+      <figure><img src="/inside/era_1991.jpg?v=1937aa59" alt="The four band members painted in the 1991 look: After the Wall. We get photocopied." loading="lazy"><figcaption>1991</figcaption></figure>
+      <figure><img src="/inside/era_2026.jpg?v=39f12ed1" alt="The four band members painted in the Now look: Woodcut, the world of Great Adventure." loading="lazy"><figcaption>Now</figcaption></figure>
+    </div>
+    <p><a class="out dark" style="color:var(--ink)" href="/inside#visuals">What happens in each one &rarr;</a></p>
+  </div>
+</section>
+
+<section class="name band" id="name">
+  <div class="wrap">
+    <div class="big">Yekke<span>from German <i>Jacke</i>, jacket (folk etymology)</span></div>
+    <div>
+      <p>Yekke (say YEH-keh) is the Yiddish nickname for German Jews, above all the ones who left in the 1930s: punctual, formal, a bit stiff, still in a jacket in the heat. It started as a jab. The Yekkes wore it with pride.</p>
+      <p>It describes Opa and, if he’s honest, David. The jacket belongs to Opa. Nobody else wears one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stein band">
+  <div class="wrap">
+    <img class="steinimg" src="stein.jpg?v=2" loading="lazy" alt="Painting of a blue stoneware beer stein showing the Karlsruhe palace, on a shelf above a crowded dinner table, one chair pulled out.">
+    <p>A beer stein from Karlsruhe, on a shelf in a house in Milwaukee. Someone from Karlsruhe noticed it and asked why it was there. Most of this band followed from that question.</p>
+  </div>
+</section>
+
+<section class="band" id="made">
+  <div class="wrap">
+    <h2>How it’s made</h2>
+    <p>In David’s words: “I wrote these songs. I used AI to try out where they could go, and now I’m going back through them, putting what it made next to my own recordings and working out what stays. The lead vocals are going back to my own voice, the way I recorded it. Some of what the AI made may stay, mostly backing vocals, maybe some bass. I’m in the middle of it. Each song will say what’s on it.</p>
+    <p>These tools were first built on music taken without asking, and I say so. I’ve only ever used the licensed version, on my own songs, in the open. If the records ever earn anything, it goes to working musicians. As fairer tools appear, I move to them.”</p>
+    <p>The paintings and the other videos are made with AI tools too, starting from photos of the band. Attention is different: it’s David’s own footage and photographs, carved by code written with an AI tool. The hilltop is disguised, to protect the place. <a class="out dark" style="color:var(--ink)" href="/inside">More on Inside Yekke &rarr;</a></p>
+  </div>
+</section>
+
+<footer>Write to Yekke: <a class="mail" href="mailto:yekke@b-zb.com">yekke@b-zb.com</a><br>Yekke. Songs written and recorded by David. Paintings and videos made with AI tools, starting from photos of the band; Attention from David’s own footage. <a class="mail" href="#made">How it’s made</a>. A work in progress.</footer>
+
+<script>
+{
+const M=[
+ {n:'David',r:'Guitar, lead vocals',img:'david.jpg?v=5',c:'#c9cdd1',
+  t:'Silver catsuit. Skinny black tie. Hair at attention. Never a jacket.',
+  b:'Ulrich’s grandson, the one who went back to Germany. Controlling, a bit self-important, and very sure of his taste. He would like to seem easygoing, and has thought about it a lot. The truest Yekke in the band.'},
+ {n:'Andrea',r:'Bass, in the story',img:'andrea.jpg?v=2',c:'#d9a09c',
+  t:'Red hair (Opa’s idea). Big earrings. Pink stripes.',
+  b:'Rudolf’s granddaughter, from the branch that went to Brazil. The band’s spiritual core: she carries the family’s rabbinic tradition. The only member who doesn’t have to work at being relaxed, which the others find hard to forgive.'},
+ {n:'Andreas',r:'Drums, in the story',img:'andreas.jpg?v=3',c:'#9e3b2f',
+  t:'Bald. Rimless titanium glasses. Red sweater. Tallest.',
+  b:'Born in Karlsruhe, the city Ulrich fled, and now in the US. A scientist who studies how damage in one place travels to everything else. Calls the band a textbook case. Keeps perfect time and has notes on everyone else’s.'},
+ {n:'Opa',r:'Everything, eventually',img:'opa.jpg?v=2',c:'#b8d431',
+  t:'Brown wool jacket, buttoned to the top. Nobody inside.',
+  b:'The spirit of Ulrich, Rudolf and everyone before them. He gets in through David and through the machine, and tries to rewrite everything, sure he’s only putting it right.',l:'/inside#opa'}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('members').innerHTML=M.map(m=>`<article class="m" style="--c:${m.c}"><img src="${m.img}" alt="Painted portrait of ${e(m.n)}" loading="lazy"><div><h3>${e(m.n)}</h3><p class="role">${e(m.r)}</p><p>${e(m.b)}</p><p class="traits">${e(m.t)}</p>${m.l?`<p class="who"><a href="${m.l}">Who is Opa? &rarr;</a></p>`:''}</div></article>`).join('');
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
