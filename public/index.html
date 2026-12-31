@@ -48,16 +48,6 @@ nav a:hover,nav a:focus-visible{color:var(--acid)}
 .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
 @media(max-width:760px){.vids{grid-template-columns:1fr}}
 .vids p{margin:12px 0 0}
-.att{background:#1d1916;color:#ece4d6;padding-block:0}
-.att video{max-width:1240px;margin:0 auto}
-.att .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(24px,5vw,72px);align-items:end;padding-block:clamp(20px,3vw,40px) clamp(32px,5vw,72px)}
-.att h2{font-size:clamp(64px,10vw,140px);color:var(--ochre);margin-bottom:10px}
-.att .tag{font-weight:600;color:var(--pink);margin-bottom:14px}
-.att .lede{font-size:clamp(20px,2.2vw,26px);line-height:1.4;max-width:30ch;margin:0}
-.att .small{color:#b3ab9c;font-size:15px;max-width:48ch}
-@media(max-width:760px){.att{padding-inline:0}.att .wrap{grid-template-columns:1fr;padding-inline:16px;gap:16px}.att .lede{max-width:none}}
-.new{margin:0 0 18px}.new a{display:inline-block;background:var(--acid);color:#1f1d1a;font-weight:600;text-decoration:none;padding:10px 16px}
-.new a:hover{background:#ece4d6}
 .eras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0}
 @media(max-width:760px){.eras{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .eras figure{margin:0}.eras img{aspect-ratio:1;object-fit:cover;width:100%}
@@ -107,7 +97,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 </style>
 </head>
 <body>
-<nav><b>Yekke</b><div><a href="#attention">Attention</a><a href="#listen">Listen</a><a href="#band">The band</a><a href="#records">Records</a><a href="#name">The name</a><a href="/inside">Inside Yekke</a></div></nav>
+<nav><b>Yekke</b><div><a href="#listen">Listen</a><a href="#band">The band</a><a href="#records">Records</a><a href="#name">The name</a><a href="/inside">Inside Yekke</a></div></nav>
 
 <header class="hero band">
   <div class="wrap">
@@ -116,27 +106,10 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
       <h1>Yekke</h1>
       <p class="tagline">A true story, an invented band.</p>
       <p class="lede">Two brothers fled Germany, Ulrich to America and Rudolf to Brazil. Their grandchildren found each other, started a band, and brought the old men with them, in one empty jacket.</p>
-      <p class="new"><a href="#attention">New video: Attention &darr;</a></p>
       <p class="small">Everything here is a work in progress; the songs are pre-mix. <a class="out" href="/inside">Inside Yekke: what’s real and how it’s made &rarr;</a></p>
     </div>
   </div>
 </header>
-
-<section class="band att" id="attention">
-  <video src="attention.mp4?v=wide18" poster="attention_poster.jpg?v=tree1" controls playsinline preload="none" aria-label="Attention, music video"></video>
-  <div class="wrap">
-    <div>
-      <h2>Attention</h2>
-      <p class="tag">New, from Great Adventure</p>
-      <p class="lede">A song about standing beside people, and what it takes to keep looking.</p>
-    </div>
-    <div>
-      <p>The pictures are David’s own footage and photographs, carved like a woodcut. The color comes in where the attention rests.</p>
-      <p class="small">Full video, 3:30. Sung in English, with the words in Arabic, Hebrew and English.</p>
-      <p><a class="out" href="/songs/attention">The song and David’s journal &rarr;</a></p>
-    </div>
-  </div>
-</section>
 
 <section class="band listen" id="listen">
   <div class="wrap vids">
@@ -145,14 +118,12 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
         <video src="its_fear_fullsong.mp4?v=lw4" poster="its_fear_poster.jpg?v=lw1" controls playsinline preload="none"></video>
         <p class="tag">From Bikinis to Crossbows</p>
         <p class="small">Full video, 3:24. An earlier version: the lead vocal is David’s, run through an AI model of his voice. <a class="out" href="https://untitled.stream/library/track/ItJLFX4I04oSyXoKihC8i" target="_blank" rel="noopener">Listen on untitled</a></p>
-        <p><a class="out" href="/songs/its-fear">More about It’s Fear &rarr;</a></p>
       </div>
       <div>
         <h2>Maslow</h2>
         <video src="maslow.mp4?v=m1" poster="maslow_poster.jpg?v=m1" controls playsinline preload="none"></video>
         <p class="tag">From Great Adventure</p>
         <p class="small">Lyric video, 3:37. An earlier version: the lead vocal is David’s, run through an AI model of his voice. <a class="out" href="https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q" target="_blank" rel="noopener">Listen to the work in progress on untitled</a></p>
-        <p><a class="out" href="/songs/maslow">More about Maslow &rarr;</a></p>
       </div>
   </div>
 </section>
@@ -181,7 +152,7 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
         <h3>Great Adventure</h3>
         <p class="tag">Now. Acoustic, with something at the edges.</p>
         <p>Written on acoustic guitar and produced by David’s son Jonah. Much of it comes out of losing a friend. Opa keeps letting ghosts into the recordings and never sorts out which is which.</p>
-        <ul><li>Great Adventure</li><li>Better Place</li><li>Who Calls</li><li>Affairs</li><li>Maslow</li><li>Attention</li></ul>
+        <ul><li>Great Adventure</li><li>Better Place</li><li>Who Calls</li><li>Affairs</li><li>Maslow</li></ul>
         <p style="margin-top:14px"><a class="out dark" href="https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q" target="_blank" rel="noopener">Listen to the work in progress &rarr;</a></p>
       </article>
     </div>
@@ -226,11 +197,11 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
     <h2>How it’s made</h2>
     <p>In David’s words: “I wrote these songs. I used AI to try out where they could go, and now I’m going back through them, putting what it made next to my own recordings and working out what stays. The lead vocals are going back to my own voice, the way I recorded it. Some of what the AI made may stay, mostly backing vocals, maybe some bass. I’m in the middle of it. Each song will say what’s on it.</p>
     <p>These tools were first built on music taken without asking, and I say so. I’ve only ever used the licensed version, on my own songs, in the open. If the records ever earn anything, it goes to working musicians. As fairer tools appear, I move to them.”</p>
-    <p>The paintings and the other videos are made with AI tools too, starting from photos of the band. Attention is different: it’s David’s own footage and photographs, carved by code written with an AI tool. The hilltop is disguised, to protect the place. <a class="out dark" style="color:var(--ink)" href="/inside">More on Inside Yekke &rarr;</a></p>
+    <p>The paintings and videos are made with AI tools too, starting from photos of the band. <a class="out dark" style="color:var(--ink)" href="/inside">More on Inside Yekke &rarr;</a></p>
   </div>
 </section>
 
-<footer>Write to Yekke: <a class="mail" href="mailto:yekke@b-zb.com">yekke@b-zb.com</a><br>Yekke. Songs written and recorded by David. Paintings and videos made with AI tools, starting from photos of the band; Attention from David’s own footage. <a class="mail" href="#made">How it’s made</a>. A work in progress.</footer>
+<footer>Write to Yekke: <a class="mail" href="mailto:yekke@b-zb.com">yekke@b-zb.com</a><br>Yekke. Songs written and recorded by David. Paintings and videos made with AI tools, starting from photos of the band. <a class="mail" href="#made">How it’s made</a>. A work in progress.</footer>
 
 <script>
 {

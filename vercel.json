@@ -1,7 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
-  "git": {"deploymentEnabled": {"claude/project-thread-pagcyi": false}},
+  "git": {
+    "deploymentEnabled": {
+      "claude/project-thread-pagcyi": false
+    }
+  },
   "cleanUrls": true,
   "headers": [
     {
@@ -46,6 +50,19 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/private(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
         }
       ]
     }

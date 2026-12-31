@@ -7,3 +7,6 @@ One page per song that has a video, at `/songs/<slug>`.
   Paragraphs, `## headings`, `*italics*`, `[links](https://…)` and `![alt](/picture.jpg)` work.
 - `python3 songs/build.py` writes the pages into `public/songs/`. An empty entry leaves the journal part off the page.
 - `python3 songs/build.py --preview DIR` writes the pages to DIR and marks where missing entries go.
+
+`home-draft.html` is the homepage with Attention on it. It replaces `public/index.html` when Attention goes public.
+`middleware.js` (repo root) puts everything under `/private/` behind a password.
