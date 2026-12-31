@@ -48,14 +48,14 @@ nav a:hover,nav a:focus-visible{color:var(--acid)}
 .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
 @media(max-width:760px){.vids{grid-template-columns:1fr}}
 .vids p{margin:12px 0 0}
-.att{background:#1d1916;color:#ece4d6;--ar:9/16}
-.att .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,6vw,96px);align-items:center}
-.att h2{font-size:clamp(72px,12vw,168px);color:var(--ochre);margin-bottom:10px}
-.att .tag{font-weight:600;color:var(--pink);margin-bottom:20px}
-.att .lede{font-size:clamp(20px,2.2vw,26px);line-height:1.4;max-width:30ch}
-.att .small{color:#b3ab9c;font-size:15px;max-width:44ch}
-.att video{aspect-ratio:var(--ar);width:auto;height:min(82vh,780px);max-width:100%}
-@media(max-width:760px){.att .wrap{grid-template-columns:1fr;gap:20px}.att video{width:100%;height:auto}.att .lede{max-width:none}}
+.att{background:#1d1916;color:#ece4d6;padding-block:0}
+.att video{max-width:1240px;margin:0 auto}
+.att .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(24px,5vw,72px);align-items:end;padding-block:clamp(20px,3vw,40px) clamp(32px,5vw,72px)}
+.att h2{font-size:clamp(64px,10vw,140px);color:var(--ochre);margin-bottom:10px}
+.att .tag{font-weight:600;color:var(--pink);margin-bottom:14px}
+.att .lede{font-size:clamp(20px,2.2vw,26px);line-height:1.4;max-width:30ch;margin:0}
+.att .small{color:#b3ab9c;font-size:15px;max-width:48ch}
+@media(max-width:760px){.att{padding-inline:0}.att .wrap{grid-template-columns:1fr;padding-inline:16px;gap:16px}.att .lede{max-width:none}}
 .new{margin:0 0 18px}.new a{display:inline-block;background:var(--acid);color:#1f1d1a;font-weight:600;text-decoration:none;padding:10px 16px}
 .new a:hover{background:#ece4d6}
 .eras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0}
@@ -123,16 +123,18 @@ a:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 </header>
 
 <section class="band att" id="attention">
+  <video src="attention.mp4?v=wide1" poster="attention_poster.jpg?v=wide1" controls playsinline preload="none" aria-label="Attention, music video"></video>
   <div class="wrap">
     <div>
       <h2>Attention</h2>
       <p class="tag">New, from Great Adventure</p>
       <p class="lede">A song about standing beside people, and what it takes to keep looking.</p>
+    </div>
+    <div>
       <p>The pictures are David’s own footage and photographs, carved like a woodcut. The color comes in where the attention rests.</p>
       <p class="small">Full video, 3:30. Sung in English, with the words in Arabic, Hebrew and English.</p>
       <p><a class="out" href="/songs/attention">The song and David’s journal &rarr;</a></p>
     </div>
-    <video src="attention.mp4?v=a10" poster="attention_poster.jpg?v=a10" controls playsinline preload="none" aria-label="Attention, music video"></video>
   </div>
 </section>
 
