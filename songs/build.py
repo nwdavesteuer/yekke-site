@@ -41,10 +41,13 @@ for s in songs:
     if private and s['slug'] != private:
         continue
     if private:
-        s = {**s, 'video': '/private' + s['video'], 'poster': '/private' + s['poster']}
+        s = {**s, 'video': '/private' + s['video'], 'poster': '/private' + s['poster'],
+             **({'phone': '/private' + s['phone']} if 'phone' in s else {})}
     text = entry(s['slug'])
     values = {k: e(v) for k, v in s.items()}
     values['journal'] = f'<article class="journal">{text}</article>' if text else ''
+    small = f'<source src="{e(s["phone"])}" media="(max-width: 760px)" type="video/mp4">' if 'phone' in s else ''
+    values['sources'] = f'{small}<source src="{e(s["video"])}" type="video/mp4">'
     values['others'] = ''.join(
         f'<a href="/songs/{o["slug"]}"><img src="{e(o["poster"])}" alt="" loading="lazy"><b>{e(o["title"])}</b><span>{e(o["album"])}</span></a>'
         for o in songs if o['slug'] != s['slug'])
