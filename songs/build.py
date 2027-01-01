@@ -56,6 +56,7 @@ for s in songs:
     ded = [(t, a) for k, a in (('dedication', ' lang="en"'), ('dedication_ar', ' lang="ar" dir="rtl"')) if (t := s.get(k))]
     values['dedication'] = ('<section class="ded" aria-label="Dedication">' + ''.join(f'<div{a}>' + ''.join(f'<p>{e(x)}</p>' for x in t) + '</div>' for t, a in ded)
                             + '</section>\n') if ded else ''
+    values['note'] = f'{e(s["length"])}. A work in progress. {e(s["about"])} ' if s['about'] else ''  # no "about": only the listen link
     # an upright phone gets the vertical cut; the still follows by script, since poster can't be chosen in HTML
     tall = f'<source src="{e(s["tall"])}" media="(max-width: 760px) and (orientation: portrait)" type="video/mp4">' if 'tall' in s else ''
     values['tall'] = ' tall' if tall else ''
