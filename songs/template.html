@@ -38,6 +38,7 @@ video{display:block;background:#000;width:100%;aspect-ratio:16/9;max-height:calc
 .journal .sig{font-weight:600}
 .todo{border:2px dashed var(--mute);color:var(--mute);padding:clamp(28px,6vw,72px) 24px;text-align:center}
 .journal{margin:0 auto;padding:clamp(36px,5vw,72px) 16px}
+.ded{text-align:center;text-wrap:balance;padding:clamp(40px,6vw,80px) max(5vw,16px);font-size:20px;line-height:1.5}.ded p{margin:0}.ded p+p{font-weight:600;margin-top:4px}.ded [lang=ar]{margin-top:26px;font-size:22px;line-height:1.7;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
 .more{border-top:1px solid var(--line);padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .more h2{font-size:40px;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),340px));gap:24px}
@@ -57,7 +58,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px}
   <p class="about">{{length}}. A work in progress. {{about}} <a href="{{listen}}" target="_blank" rel="noopener">Listen on untitled</a></p>
 </div></section>
 {{journal}}
-<section class="more"><div class="in"><h2>More songs</h2><div class="grid">{{others}}</div></div></section>
+{{dedication}}<section class="more"><div class="in"><h2>More songs</h2><div class="grid">{{others}}</div></div></section>
 </main>
 <footer>Yekke. Songs written and recorded by David. <a href="/#made">How it’s made</a>. Write to <a href="mailto:yekke@b-zb.com">yekke@b-zb.com</a></footer>
 <script defer src="/_vercel/insights/script.js"></script>

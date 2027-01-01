@@ -1,6 +1,7 @@
 [
  {"slug":"attention","locked":"/private/attention","title":"Attention","album":"Great Adventure","color":"#c79a45",
-  "quote":"“If you leave feeling more confused than when you came, I did my job.” Yael","quote_public":false,"quote_poster":"/attention_poster_quote.jpg?v=q1","quote_tall_poster":"/attention_poster_quote_vertical.jpg?v=q1",
+  "quote":"“If you leave feeling more confused than when you came, I did my job.” Yael","dedication":["Dedicated to the thousands of volunteers with Standing Together.","Where there is struggle, there is hope."],"dedication_ar":[],
+  "quote_public":false,"quote_poster":"/attention_poster_quote.jpg?v=q1","quote_tall_poster":"/attention_poster_quote_vertical.jpg?v=q1",
   "video":"/attention.mp4?v=web1","phone":"/attention_phone.mp4?v=web1","tall":"/attention_vertical.mp4?v=web1","tall_poster":"/attention_poster_vertical.jpg?v=tree1","poster":"/attention_poster.jpg?v=tree1","length":"3:30",
   "about":"The pictures are David’s own footage and photographs, carved like a woodcut. The hilltop is disguised, to protect the place. The words are in Arabic, Hebrew and English.",
   "listen":"https://untitled.stream/library/project/9lgxBXf84o7f0Ej4HpT4Q"},
