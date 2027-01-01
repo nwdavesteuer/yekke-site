@@ -53,6 +53,9 @@ for s in songs:
     values = {k: e(v) for k, v in s.items() if isinstance(v, str)}
     values['quote_label'] = f'. On the still: {e(s["quote"])}' if quoted else ''
     values['journal'] = f'<article class="journal">{text}</article>' if text else ''
+    ded = [(t, a) for k, a in (('dedication', ' lang="en"'), ('dedication_ar', ' lang="ar" dir="rtl"')) if (t := s.get(k))]
+    values['dedication'] = ('<section class="ded" aria-label="Dedication">' + ''.join(f'<div{a}>' + ''.join(f'<p>{e(x)}</p>' for x in t) + '</div>' for t, a in ded)
+                            + '</section>\n') if ded else ''
     # an upright phone gets the vertical cut; the still follows by script, since poster can't be chosen in HTML
     tall = f'<source src="{e(s["tall"])}" media="(max-width: 760px) and (orientation: portrait)" type="video/mp4">' if 'tall' in s else ''
     values['tall'] = ' tall' if tall else ''
